@@ -1,0 +1,7 @@
+<script>
+// The site used to be one page: send its old #links to the pages they became
+(() => {
+  const to = { work: 'projects/', chatlog: 'projects/chatlog/', tuition: 'projects/tuition-assistant/', cargoflow: 'projects/cargoflow/', 'project-inc': 'projects/project-inc/', experience: 'experience/', 'earlier-jobs': 'experience/earlier-jobs/', 'condo-manager': 'projects/#condo-manager', makansave: 'projects/#makansave', freelance: 'projects/#freelance', journey: 'journey/', about: 'about/' }[location.hash.slice(1)];
+  if (to) location.replace(to);
+})();
+</script>

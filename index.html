@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ang Wei Ming, full-stack developer in Singapore</title>
-<meta name="description" content="Full-stack developer and Computer Science undergraduate at NTU. Compliance, freight, tuition and research software, from 2021 to now.">
+<meta name="description" content="I build the software that replaces the paperwork. Projects, experience and a 3D train ride through both.">
 <meta name="theme-color" content="#7CC6B8">
 <link rel="canonical" href="https://angwm1.github.io/portfolio/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://angwm1.github.io/portfolio/">
 <meta property="og:title" content="Ang Wei Ming, full-stack developer in Singapore">
-<meta property="og:description" content="I build the software that replaces the paperwork. Take the train through eight stops, from 2021 to now.">
+<meta property="og:description" content="I build the software that replaces the paperwork. Projects, experience and a 3D train ride through both.">
 <meta property="og:image" content="https://angwm1.github.io/portfolio/art/share.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -21,20 +21,26 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Hanken+Grotesk:wght@400..700&display=swap">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="./style.css">
+<script>
+// The site used to be one page: send its old #links to the pages they became
+(() => {
+  const to = { work: 'projects/', chatlog: 'projects/chatlog/', tuition: 'projects/tuition-assistant/', cargoflow: 'projects/cargoflow/', 'project-inc': 'projects/project-inc/', experience: 'experience/', 'earlier-jobs': 'experience/earlier-jobs/', 'condo-manager': 'projects/#condo-manager', makansave: 'projects/#makansave', freelance: 'projects/#freelance', journey: 'journey/', about: 'about/' }[location.hash.slice(1)];
+  if (to) location.replace(to);
+})();
+</script>
 </head>
 <body>
-<a class="skip" href="#work">Skip to work</a>
-
+<a class="skip" href="#main">Skip to content</a>
 <header class="hero">
   <img class="layer" data-depth="0" src="art/hero-sky.svg" alt="">
   <nav aria-label="Main">
-    <a href="#work">Work</a>
-    <a href="#experience">Experience</a>
-    <a href="#journey">Journey</a>
-    <a href="#about">About</a>
-    <a href="#contact">Contact</a>
-  </nav>
+<a href="./projects/">Projects</a>
+<a href="./experience/">Experience</a>
+<a href="./journey/">Journey</a>
+<a href="./about/">About</a>
+<a class="talk" href="#contact">Contact</a>
+</nav>
   <h1 data-depth="0.16">Ang <span>Wei Ming</span></h1>
   <img class="layer city" data-depth="0.07" src="art/hero-city.svg" alt="">
   <div class="harbour"></div>
@@ -42,244 +48,34 @@
   <p class="tagline">Full-stack developer in Singapore. I build the software that replaces the paperwork.</p>
   <button class="motion" type="button" hidden>Pause animation</button>
 </header>
-
-<main>
-  <section id="work" class="work">
-    <div class="intro">
-      <h2>Selected work</h2>
-      <p>Four stops, newest first, back to the project where it all started. Select any screen for a closer look.</p>
-    </div>
-
-    <article class="stop" id="chatlog">
-      <div class="scene"><div class="deck">
-        <img class="back" src="art/hive-back.svg" alt="" loading="lazy">
-        <button class="shot a" data-caption="Agreement by field, so researchers can see where annotators differ. Demo data."><img src="shots/chatlog-agreement.webp" width="948" height="502" loading="lazy" alt="ChatLog Annotator screen comparing how often annotators gave the same answer for each field"></button>
-        <button class="shot b tall" data-caption="An annotator’s list of assigned conversations. Demo data."><img src="shots/chatlog-worklist.webp" width="376" height="656" loading="lazy" alt="ChatLog Annotator worklist with search, filters and one completed conversation"></button>
-        <img class="fore" src="art/hive-front.svg" alt="" loading="lazy">
-      </div></div>
-      <div class="words">
-        <header>
-          <h3>ChatLog Annotator</h3>
-          <p class="when">Final-year project at NTU, May 2026 to now</p>
-        </header>
-        <div>
-          <p>A research platform for labelling conversations between students and educational chatbots. AI suggests labels, and a person accepts, edits or rejects each one.</p>
-          <p>I’m extending an earlier prototype with configurable datasets, reviewer approval, a way to resolve disagreements, and analytics that show how closely annotators agree.</p>
-          <p class="stack">Next.js, MongoDB, Docker, Azure</p>
-        </div>
-      </div>
-    </article>
-
-    <article class="stop" id="tuition">
-      <div class="scene"><div class="deck">
-        <img class="back" src="art/estate-back.svg" alt="" loading="lazy">
-        <button class="shot a" data-caption="Marking a paper: the tutor corrects the AI’s mark, and both marks stay on record. Demo data."><img src="shots/tuition-marking.webp" width="1500" height="925" loading="lazy" alt="Tuition Assistant question review where a tutor raised the AI’s mark from 1 to 3 out of 6 and left a note"></button>
-        <button class="shot b" data-caption="A progress update for parents, with accuracy, estimated grades and mastery by topic. Demo data."><img src="shots/tuition-update.webp" width="1500" height="1411" loading="lazy" alt="Tuition Assistant family update showing 82% accuracy, an estimated grade of AL3 and mastery for five topics"></button>
-        <img class="fore" src="art/estate-front.svg" alt="" loading="lazy">
-      </div></div>
-      <div class="words">
-        <header>
-          <h3>Tuition Assistant</h3>
-          <p class="when">My own product, May 2025 to now</p>
-        </header>
-        <div>
-          <p>I’ve been tutoring since 2016, so I know the admin that follows every lesson. This is an AI platform for private tutors that covers lesson records, quizzes, progress reports for parents, and invoicing.</p>
-          <p>Background jobs, AI cost tracking and automated release checks run behind it, backed by more than 1,100 test files.</p>
-          <p class="stack">Next.js, Fastify, PostgreSQL, Redis, AWS S3, Stripe</p>
-        </div>
-      </div>
-    </article>
-
-    <article class="stop" id="cargoflow">
-      <div class="scene"><div class="deck">
-        <img class="back" src="art/port-back.svg" alt="" loading="lazy">
-        <button class="shot a" data-caption="One freight job, with every cost, sale and the margin left over. Sample data."><img src="shots/cargo-job.webp" width="1500" height="970" loading="lazy" alt="CargoFlow job screen listing cost lines, revenue lines and gross profit"></button>
-        <button class="shot b" data-caption="The operations dashboard, with revenue and profit by job. Sample data."><img src="shots/cargo-dashboard.webp" width="1500" height="646" loading="lazy" alt="CargoFlow dashboard with job counts, a revenue chart and a profit by job chart"></button>
-        <img class="fore" src="art/port-front.svg" alt="" loading="lazy">
-      </div></div>
-      <div class="words">
-        <header>
-          <h3>CargoFlow</h3>
-          <p class="when">My own product, February to November 2026</p>
-        </header>
-        <div>
-          <p>Small freight forwarders need to know whether a shipment made money. CargoFlow tracks every cost and sale on a job, in whichever currency it arrived, and keeps the profit up to date.</p>
-          <p>It serves many companies from one system, with approvals, invoicing, audit logs and seven user roles.</p>
-          <p class="stack">NestJS, React, PostgreSQL, Redis, Stripe</p>
-        </div>
-      </div>
-    </article>
-
-    <article class="stop" id="project-inc">
-      <div class="scene"><div class="deck">
-        <img class="back" src="art/street-back.svg" alt="" loading="lazy">
-        <button class="shot a" data-caption="The home screen, with reminders for audits, licences and equipment, and expired licences flagged. Demo data."><img src="shots/inc-dashboard.webp" width="1500" height="896" loading="lazy" alt="Project INC home screen listing audits, licences marked as expired, and equipment due for maintenance"></button>
-        <button class="shot b" data-caption="The licence register, one of the modules I developed. Demo data."><img src="shots/inc-licences.webp" width="1500" height="896" loading="lazy" alt="Project INC register of licences and permits with agencies, expiry dates and the people responsible"></button>
-        <img class="fore" src="art/street-front.svg" alt="" loading="lazy">
-      </div></div>
-      <div class="words">
-        <header>
-          <h3>Project INC</h3>
-          <p class="when">Associates Consulting, February 2021 to August 2022</p>
-        </header>
-        <div>
-          <p>Where it started. ISO 9001:2015 asks a company to prove how it manages quality, and for many that proof lives in paper files. With a development team, I built a system that moves those records online.</p>
-          <p>Together we covered risk registers, staff training and inductions, internal audits, management reviews and support tickets. Key documents are edited, submitted, then approved or rejected, with older versions archived.</p>
-          <p>I developed the equipment maintenance and licence tracking modules, and the multi-level permissions that give each admin different access.</p>
-          <p>We were still students, but this took the place of lessons and exams. There was no such thing as school holidays: we worked a salaryman’s schedule, not a student’s. We coded through the night and jumped on Zoom calls at 11pm, even on Labour Day.</p>
-          <p>Every fortnight we had a call with the company’s CEO. Our mentor always told us that being a capable developer wasn’t enough. We had to understand the business, and talk to its owner about their work, not in technical jargon. The aim was to be seen as business partners and future entrepreneurs, not as students.</p>
-          <p>While our classmates were learning HTML, CSS and jQuery, we taught ourselves React, Node.js and Sequelize, and deployed real projects on AWS. The director of the School of Computing graded our work, and the school told us it was five times harder than the projects final-year students were doing.</p>
-          <p>It’s still the project I learnt the most from. In October 2026 I went back and modernised it, with PostgreSQL, TypeScript, Docker and automated tests.</p>
-          <p class="stack">React, Node.js, Sequelize, AWS</p>
-        </div>
-        <aside>
-          <h4>What it taught us</h4>
-          <ul class="lessons">
-            <li><strong>Running a project.</strong> We taught ourselves Scrum through Pluralsight courses, then put it to work with stand-ups, product ownership and project management.</li>
-            <li><strong>Designing before coding.</strong> We planned features with UML, sequence and activity diagrams, and worked together in Git.</li>
-            <li><strong>The hard parts of code.</strong> We built reusable error handling for both the front end and back end. Time zones in Moment.js were a pain, and taught us how time really works in software.</li>
-            <li><strong>Business and leadership.</strong> Our mentor shared lessons and stories from his own career, and introduced us to past students who had started companies, worked at Google, built on blockchain, gone freelance or run supply chains with Indonesia.</li>
-          </ul>
-        </aside>
-      </div>
-    </article>
-
-    <div class="more" id="experience">
-      <h2>Work experience</h2>
-      <dl>
-        <div class="lead"><dt>Full-stack developer intern, Aastar Trading</dt><dd><p class="when">December 2025 to July 2026</p>
-          <p>I worked across the whole stack of a commodity trading company’s ERP, the system its operations, finance and accounting teams run on. It serves several companies from several databases, and has grown over many years. I spent my first two weeks reading the code and documentation, then proposed my own plan of what to improve, which my supervisor approved.</p>
-          <h3>What I built</h3>
-          <ul class="lessons">
-            <li><strong>Two finance modules, end to end.</strong> They track money the company expects and money it receives, from the React screens to the ASP.NET Core APIs, database, role-based access, email notifications and tests.</li>
-            <li><strong>A menu people can find things in.</strong> Pages were buried in nested groups. My first redesign moved the menu to the top of the page. After my supervisor’s feedback I kept the familiar sidebar, but gave it quick search and panels that show every page in a section at once.</li>
-            <li><strong>Customer records without duplicates.</strong> In my last weeks I rebuilt how customers are added and edited. Names are now compared with similar ones in every company on the system: near-identical matches are blocked, and possible ones ask you to confirm.</li>
-            <li><strong>The frontend’s first automated tests.</strong> I wrote about 1,200 across 236 files, reaching around 35% coverage.</li>
-            <li><strong>One date picker instead of many.</strong> Several overlapping date components had let invalid dates be saved. I replaced them with a single one that checks what you type or paste.</li>
-            <li><strong>A cleaner codebase.</strong> I cleared 2,555 lint errors and 5,357 warnings, and upgraded the app from React Router 6 to 7.</li>
-          </ul>
-          <h3>What it taught me</h3>
-          <ul class="lessons">
-            <li><strong>Count the queries: the N+1 problem.</strong> One report had to fill in missing freight costs from similar past shipments. Checking them one at a time, 200 rows with 10 possible matches each would mean about 2,200 trips to the database. I batched the lookups instead, so the number of queries doesn’t grow with every row.</li>
-            <li><strong>Code that works may not scale.</strong> Another report loaded every record before showing anything. I moved the paging into the Oracle query, so each request fetches only the page on screen.</li>
-            <li><strong>Save everything or nothing.</strong> When a file upload failed, the record had already been saved without its attachment. I put the form and files into one request and one database transaction. If any step fails, the data rolls back and the new files are deleted.</li>
-            <li><strong>Never trust the browser.</strong> Reversing a payment could show an error and still leave the record half changed, because the server believed what an out-of-date page told it. The server now checks the real record before touching anything, and undoes the earlier step if a later one fails.</li>
-            <li><strong>Doubt the documentation.</strong> An outside API kept rejecting requests that matched its manual exactly. A colleague and I finally found the cause in years-old emails: one letter in the wrong case.</li>
-            <li><strong>Keep pull requests small.</strong> One of mine grew to 588 files and was nearly impossible to review. I cut it back to just the tests, and learnt to keep each change to one task.</li>
-            <li><strong>Understand the business first.</strong> I told my supervisor that estimating freight costs didn’t fix the real cause, which was that they weren’t being entered. My supervisor agreed, but users still wanted the feature, so I built it carefully. Most of the difficulty in enterprise software is in the business rules, not the algorithms.</li>
-          </ul>
-          <p class="stack">React, C#, ASP.NET Core, Oracle, MySQL, Vitest, xUnit</p></dd></div>
-        <div><dt>Freelance web developer, self-employed</dt><dd><p class="when">June 2025 to now</p><p>WordPress and GoHighLevel work for clients, including a medical clinic’s enquiry form, mobile layout and security headers.</p></dd></div>
-        <div><dt>Business development intern, Plant Origin, Bangkok</dt><dd><p class="when">May to July 2025</p><p>Built the company’s website, represented it at exhibitions and obtained a Singapore import licence.</p></dd></div>
-        <div><dt>Full-stack developer, Venturbuild</dt><dd><p class="when">February to July 2025</p><p>Freelance. Developed a Next.js platform connecting researchers with entrepreneurs, with a CMS and Firebase login.</p></dd></div>
-        <div><dt>Technical team lead, NTU Product Club</dt><dd><p class="when">December 2024 to February 2025</p><p>Freelance. Led and trained 4 developers to build the club’s website with Next.js, Supabase and Vercel.</p></dd></div>
-        <div><dt>Technical team lead, DoctorNowSG</dt><dd><p class="when">July to December 2024, full-time</p><p>I led development of a multilingual medical tourism app for the App Store, Google Play and web, reaching clients in 3 countries.</p>
-          <ul class="lessons">
-            <li><strong>A semester away from university.</strong> The team liked my work enough to persuade me to take a leave of absence from NTU and stay on full-time, for more than double my starting pay.</li>
-            <li><strong>A town built from nothing.</strong> They flew me to Indonesia, where a business family from China was building a whole township: large factories, a hospital, an apartment block that went up in months, and a harbour made just to bring in the equipment. Rainwater was collected and reused to water the gardens. I shared a meal with the family, and came home with a much bigger idea of what people can build.</li>
-          </ul>
-          <p class="stack">Flutter, Firebase</p></dd></div>
-        <div><dt>Technical lead, Kemp Studios</dt><dd><p class="when">May to July 2024, full-time</p><p>I worked with Jack Neo, one of Singapore’s best-known film directors, on the walking-event app for his PaPaZao initiative, which had over 3,000 weekly users. I built the admin pages, and reviewed and merged teammates’ work. I also got to work with other business owners, including a restaurateur.</p>
-          <p class="stack">Flutter, Firebase</p></dd></div>
-        <div><dt>Cloud computing engineer intern, CSIT</dt><dd><p class="when">September 2022 to February 2023</p><p>Assessed the security of Google Cloud Functions, documented the risks and how to reduce them, and built a prototype that labels Gmail images with Cloud Vision.</p>
-          <h3>What it taught me</h3>
-          <ul class="lessons">
-            <li><strong>Security costs convenience.</strong> Every safeguard makes something a little harder for someone, so the skill is judging when it’s worth it.</li>
-            <li><strong>Many holes are left open by accident.</strong> They come from misconfiguration, not clever attacks. Keeping a system safe is the developer’s job as well as the user’s.</li>
-            <li><strong>Look after secrets.</strong> I learnt to store passwords and keys in a secret manager, rotate them, and weigh up adding them when the code is built against when it runs. Anything added at build time can end up inside the finished package.</li>
-            <li><strong>Defend in layers.</strong> Give each person and service only the access it needs, keep packages updated automatically, and never rely on one barrier.</li>
-            <li><strong>See what an attacker sees.</strong> I used Burp Suite to intercept API calls and study what was really being sent.</li>
-          </ul>
-          <p class="stack">Google Cloud Functions, Cloud Vision, Burp Suite</p></dd></div>
-        <div><dt>Full-stack developer, Associates Consulting</dt><dd><p class="when">February 2021 to August 2022</p><p>Built Project INC, an ISO 9001:2015 quality management system. <a href="#project-inc">Read the full story</a>.</p></dd></div>
-        <div><dt>Contractor, Anacle Systems</dt><dd><p class="when">November 2019 to March 2020</p><p>I started part-time and ended up running my own team, which completed over 3,000 orders.</p>
-          <ul class="lessons">
-            <li><strong>Doing the work of three people.</strong> At the start I worked more than 12 hours a day, seven days a week, and slept at the temporary office to save the trip home.</li>
-            <li><strong>Every step of an order.</strong> I sold by phone and door to door, booked the appointments, packed, delivered and installed, then taught customers how to use the product. I also did the documentation, data entry and data checks.</li>
-            <li><strong>From employee to contractor.</strong> Knowing the whole job, I negotiated better pay: a contract paid per order. I hired my own team and led them to complete the orders.</li>
-          </ul></dd></div>
-        <div><dt>Tutor, SG Tuition</dt><dd><p class="when">January 2016 to now</p><p>English, Maths and Physics for primary and secondary students, with more than 20 taught so far.</p></dd></div>
-        <div id="earlier-jobs"><dt>And many jobs along the way</dt><dd><p>Not all of my work has been in tech. These jobs taught me how businesses run day to day, and some of them gave me ideas for my own.</p>
-          <ul class="lessons">
-            <li><strong>Condo management.</strong> I worked in administration and helped organise annual general meetings. Seeing the whole process from the inside is why I wanted to build <a href="#condo-manager">a better condo app</a>.</li>
-            <li><strong>Personal assistant to insurance agents.</strong> I was hired part-time for admin work, from August 2022 to March 2023, and ended up building the tools. An Excel workbook linked every client to the funds they held, with charts, buttons for getting around, and one place to update each price. A Google Apps Script emailed a reminder a week before each client’s birthday, and text recognition (OCR) turned paper files into digital ones. When the investment returns wouldn’t add up, I worked out that profits already taken and profits still on paper needed separate columns, and wrote the formulas for both. One agent recommended me to the next, and I went on to explore a wine business with a vice-president at Manulife. We found that the Vivino app already did most of what we had in mind.</li>
-            <li><strong>A soup stall in a kopitiam.</strong> As a cashier in this kind of Singapore food court, I saw how much food was thrown away. That gave me the idea for <a href="#makansave">MakanSave</a>, which began as a way to cut food waste. I changed direction when I couldn’t see that version earning enough to keep going.</li>
-            <li><strong>Four warehouses.</strong> I picked, packed and did stocktakes, and saw how much of the heavy work was still done by hand. I pitched a fleet of autonomous robots, but part-time workers already did the job at a lower cost, and any robot I could build would have cost more than a mass-produced one from China. I dropped the idea, and learnt to check the numbers before building.</li>
-            <li><strong>Door-to-door sales.</strong> I knocked on around 400 doors a day and tried every sales technique I could. Speed and volume beat all of them: it worked better to find the people who were already interested than to pressure those who weren’t. That made me consistently the top seller. But the job turned out to be multi-level marketing, selling overpriced tote bags in the name of helping youths at risk. After about two weeks, nobody could convince me it was legitimate, so I quit.</li>
-            <li><strong>Events.</strong> I handled registration, ushering and the IT help desk for several events companies, which kept hiring me back, multiple times a year.</li>
-          </ul></dd></div>
-      </dl>
-    </div>
-
-    <div class="more">
-      <h2>Shorter trips</h2>
-      <dl>
-        <div><dt>Autonomous robot car</dt><dd>An NTU team project where I was the main code contributor. The car plans its own route and recognises images, with an Android app to control it. I also made and edited our team’s video. Python, C and Kotlin.
-          <a class="film" href="https://www.youtube.com/watch?v=_HOy_1FlgoU" data-video="_HOy_1FlgoU"><img src="shots/robot-video.webp" width="1280" height="720" loading="lazy" alt=""><span>Watch the robot car video (5 min)</span></a></dd></div>
-        <div id="condo-manager"><dt>Quintet Condo Manager</dt><dd>Inspired by my time working in condo management. A resident portal for a 459-unit condominium, with facility bookings, deposits, fault reports and visitor QR passes. Currently in validation.</dd></div>
-        <div id="makansave"><dt>MakanSave</dt><dd>Started as an idea to cut food waste. Now a prototype deals platform and point-of-sale app for small food businesses. It works offline and takes PayNow QR payments.</dd></div>
-        <div><dt>PaperPulse</dt><dd>A pipeline that collects AI papers from arXiv, ranks them, and writes a weekly digest.</dd></div>
-        <div><dt>Equities trading agent</dt><dd>A trading agent for US and Singapore equities, with backtesting, simulated trading, risk limits and an audit log. Written in Go.</dd></div>
-        <div><dt>PCOS Navigator</dt><dd>A screening-support demo built with a teammate for Biohackathon 2026. It scored 0.95 AUROC on a 109-patient held-out test set. It’s a demo, not a diagnostic tool.</dd></div>
-        <div><dt>BTO Management System</dt><dd>An NTU team project in Java for flat applications, bookings and approvals, with separate applicant, officer and manager roles.</dd></div>
-        <div><dt>Food ordering website</dt><dd>An online store, from polytechnic in 2021, built with one teammate. It had a cart, promo codes, card payments and an admin dashboard. Java, JSP and MySQL.</dd></div>
-      </dl>
-    </div>
-
-    <div class="more" id="freelance">
-      <h2>Freelance stops</h2>
-      <dl>
-        <div><dt>Rescuing a hacked website</dt><dd>A family business’s WordPress site kept redirecting visitors to malicious pages. I traced the injected code and removed it, added security plugins, updated every other plugin, and advised the owner on keeping it safe.</dd></div>
-        <div><dt>Tuition centre website</dt><dd>Helped a tuition centre with its website.</dd></div>
-        <div><dt>GoHighLevel CRM</dt><dd>Helped a client with their customer management system on GoHighLevel.</dd></div>
-        <div><dt>WordPress sites</dt><dd>Freelance work on several other WordPress sites.</dd></div>
-      </dl>
-    </div>
-  </section>
-
-  <section id="journey" class="journey listed">
-    <div class="ride"><div class="cabin">
-    <div class="view"></div>
-    <div class="sign">
-      <h2>The line so far</h2>
-      <p class="lede">Eight stations, starting with Project INC, and study running alongside.</p>
-      <button class="switch" type="button" hidden>Show as a list</button>
-      <button class="motion" type="button" hidden>Pause animation</button>
-    </div>
-    <ol class="line">
-      <li><span class="dot"></span><div><h3>Associates Consulting</h3><p class="when">Feb 2021 to Aug 2022</p><p>Full-stack developer on Project INC, taking ISO 9001:2015 records off paper.</p></div></li>
-      <li><span class="dot"></span><div><h3>CSIT</h3><p class="when">Sep 2022 to Feb 2023</p><p>Cloud computing engineer intern. Assessed the security of Google Cloud Functions, and built a prototype that labels Gmail attachments with Cloud Vision.</p></div></li>
-      <li><span class="dot"></span><div><h3>Kemp Studios</h3><p class="when">May to Jul 2024</p><p>Full-time technical lead on the walking-event app for Jack Neo’s PaPaZao initiative, with over 3,000 weekly users on iOS and Android.</p></div></li>
-      <li><span class="dot"></span><div><h3>DoctorNowSG</h3><p class="when">Jul to Dec 2024</p><p>Took a semester off university to lead a multilingual medical tourism app full-time, reaching clients in 3 countries.</p></div></li>
-      <li><span class="dot"></span><div><h3>NTU Product Club</h3><p class="when">Dec 2024 to Feb 2025</p><p>Led and trained 4 developers to build the club’s website.</p></div></li>
-      <li><span class="dot"></span><div><h3>Venturbuild</h3><p class="when">Feb to Jul 2025</p><p>Built a platform that connects researchers with entrepreneurs.</p></div></li>
-      <li><span class="dot"></span><div><h3>Plant Origin</h3><p class="when">May to Jul 2025</p><p>Business development in Bangkok. Launched the website and obtained a Singapore import licence.</p></div></li>
-      <li><span class="dot"></span><div><h3>Aastar Trading</h3><p class="when">Dec 2025 to Jul 2026</p><p>Built two ERP modules end to end, redesigned the menu, and gave the frontend its first 1,200 or so automated tests.</p></div></li>
-    </ol>
-    <nav class="map" aria-label="Stations" hidden></nav>
-    </div></div>
-    <div class="study">
-      <p class="sp"><strong>Singapore Polytechnic</strong> Diploma in Information Technology with Merit, 2020 to 2023</p>
-      <p class="ntu"><strong>Nanyang Technological University</strong> Computer Science, 2023 to 2027 (expected)</p>
-    </div>
-  </section>
-
-  <section id="about" class="about">
-    <h2>About</h2>
-    <div>
-      <p class="big">I like taking a product from an idea to something people actually use.</p>
-      <p>I’m a Computer Science undergraduate at NTU. I’ve led small development teams, released Flutter apps on the App Store and Google Play, and worked on systems for compliance, medical tourism and commodity trading.</p>
-      <p>I’ve also been a tutor since 2016. It taught me to explain complicated things simply, which turns out to be most of the job.</p>
-    </div>
-    <dl class="kit">
-      <div><dt>Languages</dt><dd>TypeScript, JavaScript, C#, Python, SQL, Dart, Go, Java, C</dd></div>
-      <div><dt>Frontend and mobile</dt><dd>React, Next.js, Tailwind CSS, Flutter, React Native</dd></div>
-      <div><dt>Backend</dt><dd>Node.js, NestJS, Fastify, Express, ASP.NET Core</dd></div>
-      <div><dt>Data and AI</dt><dd>PostgreSQL, MySQL, Oracle, MongoDB, Redis, XGBoost, LLM APIs</dd></div>
-      <div><dt>Testing and delivery</dt><dd>Playwright, Vitest, xUnit, Docker, GitHub Actions, AWS, Google Cloud, Vercel</dd></div>
-      <div><dt>Recognition</dt><dd>CSIT Scholarship, NTU School Scholarship, Director’s Honour Roll at Singapore Polytechnic (twice), first place in the SPIC Cyber Tech Challenge Quiz</dd></div>
-    </dl>
-  </section>
+<main id="main">
+<section class="tiles">
+<h2>Start here</h2>
+<a class="tile" href="./projects/tuition-assistant/">
+<span class="poster"><img class="back" src="./art/estate-back.svg" alt="" loading="lazy"><img class="screen" src="./shots/tuition-update.webp" width="1500" height="1411" alt="" loading="lazy"><img class="fore" src="./art/estate-front.svg" alt="" loading="lazy"></span>
+<strong>Tuition Assistant</strong>
+<span>My AI platform for private tutors: lessons, quizzes, parent reports and invoicing.</span>
+</a>
+<a class="tile" href="./projects/project-inc/">
+<span class="poster"><img class="back" src="./art/street-back.svg" alt="" loading="lazy"><img class="screen" src="./shots/inc-dashboard.webp" width="1500" height="896" alt="" loading="lazy"><img class="fore" src="./art/street-front.svg" alt="" loading="lazy"></span>
+<strong>Project INC</strong>
+<span>Where it started: taking ISO 9001:2015 off paper, while still a student.</span>
+</a>
+<p class="onward"><a href="projects/">See all the projects</a></p>
+</section>
+<section class="recent">
+<h2>Where I’ve worked</h2>
+<ul class="roles">
+<li><p class="when">December 2025 to July 2026</p><div><h3>Full-stack developer intern, Aastar Trading</h3><p>Two finance modules and the frontend’s first automated tests, for a commodity trader’s ERP.</p><a href="experience/aastar/">What I built and learnt at Aastar</a></div></li>
+<li><p class="when">July to December 2024</p><div><h3>Technical team lead, DoctorNowSG</h3><p>Took a semester off university to lead a medical tourism app, reaching clients in 3 countries.</p><a href="experience/doctornowsg/">The app, and a town built from nothing</a></div></li>
+</ul>
+<p class="onward"><a href="experience/">See all my experience</a></p>
+</section>
+<section class="board">
+<h2>Or take the train</h2>
+<p>Eight stations in 3D, from my first real project in 2021 to now.</p>
+<a href="journey/">Ride the line</a>
+</section>
 </main>
 
 <footer id="contact">
@@ -296,6 +92,6 @@
   <img alt="">
   <p></p>
 </dialog>
-<script src="script.js" defer></script>
+<script src="./script.js" defer></script>
 </body>
 </html>

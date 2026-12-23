@@ -19,6 +19,26 @@ a { color: inherit; text-underline-offset: 0.2em; }
 .skip { position: absolute; left: 1rem; top: -4rem; z-index: 9; background: #fff; padding: 0.6rem 1rem; }
 .skip:focus { top: 1rem; }
 .when { color: var(--brick); font-weight: 600; }
+.big { font-size: clamp(1.4rem, 2.3vw, 1.9rem); font-weight: 600; line-height: 1.3; }
+
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+}
+
+/* Every page but the poster opens with a band of its sky */
+.band { background: #7cc6b8; padding: 0 var(--gutter) clamp(2rem, 4vw, 3.5rem); }
+.band:not(:has(h1)) { padding-bottom: 0; }
+.bar { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0 2rem; padding: 1.25rem 0; }
+.home { font: 400 1.35rem/1.4 var(--display); text-decoration: none; }
+.band nav { display: flex; gap: clamp(0.8rem, 2.5vw, 2.25rem); font-weight: 600; }
+.band nav a { text-decoration: none; padding: 0.35rem 0; }
+.band nav a:hover, .home:hover { text-decoration: underline; text-decoration-thickness: 3px; }
+nav a[aria-current] { box-shadow: inset 0 -4px var(--sun); }
+.band h1 { font-size: clamp(2rem, 1rem + 5vw, 5.25rem); margin-top: clamp(1rem, 3vw, 2.5rem); }
+.band .lede { max-width: 44rem; margin-top: 1rem; font-size: clamp(1.15rem, 1.7vw, 1.4rem); line-height: 1.45; }
+.up { margin-top: 1rem; font-weight: 600; }
+.up + h1 { margin-top: 0.5rem; }
+.up a, .next a, .roles a, .onward a, .board a { display: inline-block; padding: 0.35rem 0; }
 
 /* Hero: the name sits between the sky and the city */
 .hero { position: relative; height: 100svh; min-height: 34rem; max-height: 75rem; overflow: hidden; background: #7cc6b8; }
@@ -41,11 +61,7 @@ a { color: inherit; text-underline-offset: 0.2em; }
 .listed .view, .listed .sign .motion { display: none; }
 .motion:hover, .switch:hover { background: var(--mango); color: var(--jungle); }
 
-/* Work */
-.work { padding: clamp(4rem, 9vw, 8rem) var(--gutter); }
-.intro { display: grid; gap: 1rem; margin-bottom: clamp(2.5rem, 5vw, 4rem); }
-.intro p { max-width: 34rem; }
-.stop { margin-bottom: clamp(5rem, 10vw, 9rem); }
+/* Projects */
 .scene { position: relative; aspect-ratio: 16 / 9; overflow: hidden; border: clamp(8px, 1vw, 16px) solid #fff; perspective: 1400px; }
 .deck { position: absolute; inset: 0; }
 .back, .fore { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 100%; }
@@ -69,31 +85,17 @@ a { color: inherit; text-underline-offset: 0.2em; }
   }
 }
 .words { display: grid; grid-template-columns: 5fr 6fr; gap: 1rem clamp(2rem, 6vw, 6rem); padding-top: 2rem; }
-.words h3 { font-size: clamp(1.7rem, 3.2vw, 2.75rem); margin-bottom: 0.6rem; }
-.words h4 { margin: 0 0 0.7rem; font-size: 1.1rem; font-weight: 700; }
 .lessons { margin: 0; padding: 0; list-style: none; max-width: 62ch; }
 .lessons li + li { margin-top: 0.75rem; }
-@media (min-width: 761px) {
-  .words:has(aside) { grid-template-rows: auto 1fr; }
-  .words:has(aside) > div { grid-area: 1 / 2 / span 2; }
-  .words aside { grid-area: 2 / 1; padding-top: 1rem; }
-}
 .words p + p { margin-top: 0.9rem; }
 .words div p { max-width: 62ch; }
 .words .stack { font-weight: 600; }
 .more { display: grid; grid-template-columns: 5fr 6fr; gap: 2rem clamp(2rem, 6vw, 6rem); }
 .more h2 { font-size: clamp(1.7rem, 3.2vw, 2.75rem); }
+.more { padding: 0 var(--gutter) clamp(3.5rem, 7vw, 6rem); }
 .more dl { display: grid; gap: 1.6rem; }
-.more + .more { margin-top: clamp(3.5rem, 7vw, 6rem); }
 dt { font-weight: 700; }
 dd { max-width: 62ch; }
-#experience dt { font-size: 1.1rem; }
-#experience .when { margin-bottom: 0.35rem; }
-#experience .lead { padding-bottom: 1rem; }
-#experience .lead dt { font-size: 1.35rem; line-height: 1.25; }
-#experience dd h3 { margin: 1.6rem 0 0; font-size: 1.2rem; letter-spacing: 0.015em; }
-#experience dd .lessons { margin: 0.7rem 0 1rem; }
-#experience .stack { font-weight: 600; }
 .film { position: relative; display: block; margin-top: 1rem; aspect-ratio: 16 / 9; border: 8px solid #fff; background: var(--jungle); }
 .film img, .film iframe { display: block; width: 100%; height: 100%; border: 0; object-fit: cover; }
 .film span { position: absolute; left: 0; bottom: 0; padding: 0.7rem 1.1rem; background: var(--jungle); color: #fff; font-weight: 600; }
@@ -101,9 +103,62 @@ dd { max-width: 62ch; }
 a.film:hover span { background: var(--mango); color: var(--jungle); }
 a.film:hover span::before { border-left-color: var(--jungle); }
 
+/* Project posters on the home and projects pages */
+.tiles { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2rem, 4vw, 4rem) clamp(1.5rem, 3vw, 3rem); padding: clamp(3rem, 6vw, 5.5rem) var(--gutter); }
+.tiles h2, .tiles .onward { grid-column: 1 / -1; }
+.tile { text-decoration: none; }
+.tile strong { display: block; margin-top: 1.1rem; font: 400 clamp(1.4rem, 2.4vw, 2rem)/1.2 var(--display); }
+.tile > span:last-child { display: block; margin-top: 0.4rem; max-width: 34rem; }
+.poster { position: relative; display: block; aspect-ratio: 16 / 10; overflow: hidden; border: clamp(6px, 0.8vw, 12px) solid #fff; }
+.poster .screen { position: absolute; left: 14%; top: 12%; width: 72%; height: auto; box-shadow: 0 0 0 5px var(--jungle); transition: translate 0.25s; }
+.tile:hover .screen { translate: 0 -8px; }
+.tile:hover strong { text-decoration: underline; text-decoration-thickness: 3px; }
+.onward, .next { font-size: 1.25rem; font-weight: 600; }
+
+/* One project, one page */
+.case { padding: clamp(2rem, 4vw, 3.5rem) var(--gutter) 0; }
+.facts { display: grid; gap: 1rem; align-content: start; }
+.words h2, .story h2 { font-size: clamp(1.45rem, 2.4vw, 2rem); line-height: 1.2; }
+.words h2 { margin: 2.25rem 0 0.7rem; }
+.words h2:first-child { margin-top: 0; }
+.words .lessons { margin-top: 0.9rem; }
+
+/* Lessons open one at a time */
+.opens { max-width: 62ch; }
+.opens details { border-bottom: 2px solid var(--jade); }
+.opens summary { padding: 0.8rem 0; font-weight: 700; cursor: pointer; }
+.opens summary::marker { color: var(--brick); }
+.opens summary:hover { text-decoration: underline; text-underline-offset: 0.2em; }
+.opens details p { padding: 0 0 1.1rem 1.15rem; }
+
+/* Roles: when on the left, what on the right */
+.roles { list-style: none; padding: clamp(2.5rem, 5vw, 4.5rem) var(--gutter); display: grid; gap: clamp(1.8rem, 3vw, 2.5rem); }
+.roles li { display: grid; grid-template-columns: 18rem 1fr; gap: 0.25rem clamp(1.5rem, 4vw, 4rem); }
+.roles h2, .roles h3 { font: 700 1.35rem/1.3 var(--body); }
+.roles div p { max-width: 62ch; }
+.roles a { font-weight: 600; }
+.recent { display: grid; gap: 2rem; padding: 0 var(--gutter) clamp(3rem, 6vw, 5.5rem); }
+.recent .roles { padding: 0; }
+
+/* A role's own page: headings hang left of the text */
+.story { display: grid; grid-template-columns: 5fr 7fr; gap: 0.9rem clamp(2rem, 5vw, 5rem); padding: clamp(2.5rem, 5vw, 4.5rem) var(--gutter) 0; }
+.story > * { grid-column: -2; max-width: 62ch; }
+.story > h2 { grid-column: 1; margin-top: clamp(1.75rem, 3.5vw, 3rem); scroll-margin-top: 1.5rem; }
+.story > h2 + * { margin-top: clamp(1.75rem, 3.5vw, 3rem); }
+.story .stack { font-weight: 600; }
+.next { padding: clamp(3rem, 6vw, 5rem) var(--gutter); }
+
+/* The home page's way on to the train */
+.board { background: var(--jade); color: #fff; padding: clamp(3rem, 6vw, 5rem) var(--gutter); }
+.board p { margin: 0.8rem 0 1.4rem; max-width: 34rem; }
+.board a { padding: 0.8rem 1.4rem; background: var(--mango); color: var(--jungle); font-weight: 700; text-decoration: none; }
+.board a:hover { background: #fff; }
+[id] { scroll-margin-top: 1.5rem; }
+
 /* Journey: one line, eight stations */
 .journey { background: var(--jade); color: #fff; padding: clamp(4rem, 8vw, 7rem) var(--gutter); }
 .journey .lede { margin-top: 1rem; }
+.journey h1 { font-size: clamp(2.1rem, 5.2vw, 4.25rem); }
 .line { list-style: none; padding: 0; margin-top: 3rem; position: relative; }
 .line h3 { font-size: 1.12rem; line-height: 1.2; }
 .line .when { color: var(--mango); font-size: 1rem; margin: 0.2rem 0 0.3rem; }
@@ -173,12 +228,12 @@ a.film:hover span::before { border-left-color: var(--jungle); }
 .about { padding: clamp(4rem, 9vw, 8rem) var(--gutter); display: grid; grid-template-columns: 5fr 6fr; gap: 3rem clamp(2rem, 6vw, 6rem); }
 .about p { max-width: 62ch; }
 .about p + p { margin-top: 1rem; }
-.about .big { font-size: clamp(1.4rem, 2.3vw, 1.9rem); font-weight: 600; line-height: 1.3; }
-.kit { grid-column: 2; display: grid; gap: 1rem; }
+.about .study { display: grid; grid-template-columns: 1fr; gap: 6px; align-content: start; margin: 0; }
+.kit { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); gap: 1.5rem 3rem; }
 
 /* Contact */
-footer { background: var(--jungle); color: #fff; padding: clamp(4rem, 9vw, 8rem) var(--gutter); }
-footer h2 { color: var(--mango); max-width: 16ch; line-height: 1.25; }
+footer { background: var(--jungle); color: #fff; padding: clamp(3rem, 6vw, 5.5rem) var(--gutter); }
+footer h2 { font-size: clamp(1.9rem, 4vw, 3.25rem); color: var(--mango); max-width: 16ch; line-height: 1.25; }
 footer ul { list-style: none; padding: 0; margin-top: 2.5rem; display: flex; flex-wrap: wrap; gap: 0.75rem 2.5rem; font-size: 1.25rem; font-weight: 600; }
 footer a { display: inline-block; padding: 0.4rem 0; }
 
@@ -200,8 +255,17 @@ dialog p { margin-top: 0.75rem; text-align: center; }
   .shot.b { right: 5%; top: 46%; width: 66%; }
   .shot.tall { width: 40%; right: 8%; top: 38%; }
   #tuition .shot.b { width: 48%; top: 50%; }
-  .words, .more, .about { grid-template-columns: 1fr; }
+  .words, .more, .about, .story, .recent { grid-template-columns: 1fr; }
   .kit { grid-column: 1; }
+  .tiles, .roles li { grid-template-columns: 1fr; }
+  .story > *, .story > h2 { grid-column: 1; }
+  .story > h2 + * { margin-top: 0; }
+  .poster .screen { left: 9%; width: 82%; }
+}
+@media (max-width: 520px) {
+  .talk { display: none; }
+  .band nav { width: 100%; justify-content: space-between; }
+  .hero nav, .band nav { gap: 0.5rem; font-size: min(1.125rem, 4.6vw); }
 }
 /* Stack the name only where the skyline leaves room for two lines */
 @media (max-width: 520px) and (max-aspect-ratio: 3 / 5) {
@@ -210,7 +274,6 @@ dialog p { margin-top: 0.75rem; text-align: center; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .shot { transition: none; }
+  .shot, .poster .screen { transition: none; }
 }
-@media (max-width: 480px) { .hero nav a[href="#journey"] { display: none; } }
-@media (min-width: 761px) { #experience h2 { position: sticky; top: 2rem; align-self: start; } }
+@media (min-width: 761px) { 

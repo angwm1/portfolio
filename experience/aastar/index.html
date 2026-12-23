@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en-SG">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aastar Trading, Ang Wei Ming</title>
+<meta name="description" content="Full-stack developer intern, December 2025 to July 2026.">
+<meta name="theme-color" content="#7CC6B8">
+<link rel="canonical" href="https://angwm1.github.io/portfolio/experience/aastar/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://angwm1.github.io/portfolio/experience/aastar/">
+<meta property="og:title" content="Aastar Trading, Ang Wei Ming">
+<meta property="og:description" content="Full-stack developer intern, December 2025 to July 2026.">
+<meta property="og:image" content="https://angwm1.github.io/portfolio/art/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A 3D poster of Marina Bay at sunrise with the name Ang Wei Ming">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Ang Wei Ming","jobTitle":"Full-stack developer","url":"https://angwm1.github.io/portfolio/","address":{"@type":"PostalAddress","addressCountry":"SG"},"alumniOf":[{"@type":"CollegeOrUniversity","name":"Singapore Polytechnic"}],"affiliation":{"@type":"CollegeOrUniversity","name":"Nanyang Technological University"},"sameAs":["https://github.com/angwm1","https://www.linkedin.com/in/ang-w-391a8b124"]}</script>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%230B312E'/><circle cx='16' cy='17' r='9' fill='%23E4573D'/><path d='M0 22h32v10H0z' fill='%232A8A86'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Hanken+Grotesk:wght@400..700&display=swap">
+<link rel="stylesheet" href="../../style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="band"><div class="bar"><a class="home" href="../../">Ang Wei Ming</a><nav aria-label="Main">
+<a href="../../projects/">Projects</a>
+<a href="../../experience/" aria-current="true">Experience</a>
+<a href="../../journey/">Journey</a>
+<a href="../../about/">About</a>
+<a class="talk" href="#contact">Contact</a>
+</nav></div>
+<p class="up"><a href="../../experience/">All experience</a></p>
+<h1>Aastar Trading</h1>
+<p class="lede">Full-stack developer intern, December 2025 to July 2026.</p></header>
+<main id="main">
+<div class="story">
+<p class="big">I worked across the whole stack of a commodity trader’s ERP, the system its operations, finance and accounting teams run on.</p>
+<p>It serves several companies from several databases, and has grown over many years. I spent my first two weeks reading the code, then proposed my own plan of what to improve, which my supervisor approved.</p>
+<p class="stack">React, C#, ASP.NET Core, Oracle, MySQL, Vitest, xUnit</p>
+<h2>What I built</h2>
+<ul class="lessons">
+<li><strong>Two finance modules, end to end.</strong> They track money expected and money received, from the React screens to the APIs, database, access rules, emails and tests.</li>
+<li><strong>A menu people can find things in.</strong> After my supervisor’s feedback on a first version, I kept the familiar sidebar and added quick search, plus panels that show every page in a section.</li>
+<li><strong>Customer records without duplicates.</strong> New names are compared with every company on the system. Near-identical ones are blocked, and possible matches ask you to confirm.</li>
+<li><strong>The frontend’s first automated tests.</strong> About 1,200 across 236 files, reaching around 35% coverage.</li>
+<li><strong>One date picker instead of many.</strong> It checks what you type or paste, so invalid dates can’t be saved.</li>
+<li><strong>A cleaner codebase.</strong> I cleared 2,555 lint errors and 5,357 warnings, and upgraded React Router 6 to 7.</li>
+</ul>
+<h2>What it taught me</h2>
+<div class="opens">
+<details open><summary>Count the queries: the N+1 problem</summary><p>One report had to fill in missing freight costs from similar past shipments. Checking them one at a time, 200 rows with 10 possible matches each would mean about 2,200 trips to the database. I batched the lookups instead, so the number of queries doesn’t grow with every row.</p></details>
+<details><summary>Code that works may not scale</summary><p>Another report loaded every record before showing anything. I moved the paging into the Oracle query, so each request fetches only the page on screen.</p></details>
+<details><summary>Save everything or nothing</summary><p>When a file upload failed, the record had already been saved without its attachment. I put the form and files into one request and one database transaction. If any step fails, the data rolls back and the new files are deleted.</p></details>
+<details><summary>Never trust the browser</summary><p>Reversing a payment could show an error and still leave the record half changed, because the server believed what an out-of-date page told it. The server now checks the real record before touching anything, and undoes the earlier step if a later one fails.</p></details>
+<details><summary>Doubt the documentation</summary><p>An outside API kept rejecting requests that matched its manual exactly. A colleague and I finally found the cause in years-old emails: one letter in the wrong case.</p></details>
+<details><summary>Keep pull requests small</summary><p>One of mine grew to 588 files and was nearly impossible to review. I cut it back to just the tests, and learnt to keep each change to one task.</p></details>
+<details><summary>Understand the business first</summary><p>I told my supervisor that estimating freight costs didn’t fix the real cause, which was that they weren’t being entered. My supervisor agreed, but users still wanted the feature, so I built it carefully. Most of the difficulty in enterprise software is in the business rules, not the algorithms.</p></details>
+</div>
+</div>
+
+<p class="next">Next stop <a href="../../experience/doctornowsg/">DoctorNowSG</a></p>
+</main>
+<footer id="contact">
+  <h2>Still running it on paper? Let’s talk.</h2>
+  <ul>
+    <li><a href="mailto:angwm555@gmail.com">angwm555@gmail.com</a></li>
+    <li><a href="https://www.linkedin.com/in/ang-w-391a8b124">LinkedIn</a></li>
+    <li><a href="https://github.com/angwm1">GitHub</a></li>
+  </ul>
+</footer>
+
+<dialog id="viewer" aria-label="Screenshot">
+  <form method="dialog"><button>Close</button></form>
+  <img alt="">
+  <p></p>
+</dialog>
+<script src="../../script.js" defer></script>
+</body>
+</html>

@@ -2,7 +2,10 @@
 
 My portfolio site, styled as a vintage travel poster of Singapore, with 3D scenes built in three.js.
 
-- `index.html`, `style.css`, `script.js`: the site, which works without the 3D
+- `src/pages/`: the words of each page. Edit these, then run `npm run pages`
+- `src/head.html`, `src/foot.html`: the parts every page shares. The menu is in `tools/build-pages.mjs`
+- `index.html`, `projects/`, `experience/`, `journey/`, `about/`, `404.html`, `sitemap.xml`: the finished pages, so don’t edit them by hand
+- `style.css`, `script.js`: shared by every page. The site works without the 3D
 - `src/`: the 3D scenes. `harbour.js` is the hero, `line.js` is the train ride, `kit.js` is shared
 - `js/`: the bundled scenes. Run `npm install` once, then `npm run build` after changing `src/`
 - `art/`: flat scenes drawn by `npm run art`, plus the sharing image

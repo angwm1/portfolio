@@ -148,6 +148,25 @@ for (const b of toggles) {
 applyMotion();
 if (moving) (window.requestIdleCallback ?? setTimeout)(setSail);
 
+// Videos load from YouTube only when asked for; without JavaScript the link opens YouTube
+for (const film of document.querySelectorAll('.film')) {
+  film.addEventListener('click', (e) => {
+    if (e.ctrlKey || e.metaKey || e.shiftKey) return;
+    e.preventDefault();
+    const frame = document.createElement('iframe');
+    frame.src = `https://www.youtube-nocookie.com/embed/${film.dataset.video}?autoplay=1&rel=0`;
+    frame.title = 'Autonomous robot car video';
+    frame.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+    frame.allowFullscreen = true;
+    frame.referrerPolicy = 'strict-origin-when-cross-origin';
+    const box = document.createElement('div');
+    box.className = 'film';
+    box.append(frame);
+    film.replaceWith(box);
+    frame.focus();
+  });
+}
+
 // Screenshot viewer
 const viewer = document.querySelector('#viewer');
 for (const shot of document.querySelectorAll('.shot')) {

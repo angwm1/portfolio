@@ -51,6 +51,7 @@ a { color: inherit; text-underline-offset: 0.2em; }
 .more { display: grid; grid-template-columns: 5fr 6fr; gap: 2rem clamp(2rem, 6vw, 6rem); }
 .more h2 { font-size: clamp(1.7rem, 3.2vw, 2.75rem); }
 .more dl { display: grid; gap: 1.6rem; }
+.more + .more { margin-top: clamp(3.5rem, 7vw, 6rem); }
 dt { font-weight: 700; }
 dd { max-width: 62ch; }
 

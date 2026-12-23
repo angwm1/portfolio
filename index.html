@@ -6,6 +6,17 @@
 <title>Ang Wei Ming, full-stack developer in Singapore</title>
 <meta name="description" content="Full-stack developer and Computer Science undergraduate at NTU. Compliance, freight, tuition and research software, from 2021 to now.">
 <meta name="theme-color" content="#7CC6B8">
+<link rel="canonical" href="https://angwm1.github.io/portfolio/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://angwm1.github.io/portfolio/">
+<meta property="og:title" content="Ang Wei Ming, full-stack developer in Singapore">
+<meta property="og:description" content="I build the software that replaces the paperwork. Take the train through eight stops, from 2021 to now.">
+<meta property="og:image" content="https://angwm1.github.io/portfolio/art/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A 3D poster of Marina Bay at sunrise with the name Ang Wei Ming">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Ang Wei Ming","jobTitle":"Full-stack developer","url":"https://angwm1.github.io/portfolio/","address":{"@type":"PostalAddress","addressCountry":"SG"},"alumniOf":[{"@type":"CollegeOrUniversity","name":"Singapore Polytechnic"}],"affiliation":{"@type":"CollegeOrUniversity","name":"Nanyang Technological University"},"sameAs":["https://github.com/angwm1","https://www.linkedin.com/in/ang-w-391a8b124"]}</script>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%230B312E'/><circle cx='16' cy='17' r='9' fill='%23E4573D'/><path d='M0 22h32v10H0z' fill='%232A8A86'/></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -24,9 +35,11 @@
     <a href="#contact">Contact</a>
   </nav>
   <h1 data-depth="0.16">Ang <span>Wei Ming</span></h1>
-  <img class="layer" data-depth="0.07" src="art/hero-city.svg" alt="">
+  <img class="layer city" data-depth="0.07" src="art/hero-city.svg" alt="">
+  <div class="harbour"></div>
   <img class="layer front" data-depth="0" src="art/hero-trees.svg" alt="">
   <p class="tagline">Full-stack developer in Singapore. I build the software that replaces the paperwork.</p>
+  <button class="motion" type="button" hidden>Pause animation</button>
 </header>
 
 <main>
@@ -37,12 +50,12 @@
     </div>
 
     <article class="stop" id="chatlog">
-      <div class="scene">
+      <div class="scene"><div class="deck">
         <img class="back" src="art/hive-back.svg" alt="" loading="lazy">
         <button class="shot a" data-caption="Agreement by field, so researchers can see where annotators differ. Demo data."><img src="shots/chatlog-agreement.webp" width="948" height="502" loading="lazy" alt="ChatLog Annotator screen comparing how often annotators gave the same answer for each field"></button>
         <button class="shot b tall" data-caption="An annotator’s list of assigned conversations. Demo data."><img src="shots/chatlog-worklist.webp" width="376" height="656" loading="lazy" alt="ChatLog Annotator worklist with search, filters and one completed conversation"></button>
         <img class="fore" src="art/hive-front.svg" alt="" loading="lazy">
-      </div>
+      </div></div>
       <div class="words">
         <header>
           <h3>ChatLog Annotator</h3>
@@ -57,12 +70,12 @@
     </article>
 
     <article class="stop" id="tuition">
-      <div class="scene">
+      <div class="scene"><div class="deck">
         <img class="back" src="art/estate-back.svg" alt="" loading="lazy">
         <button class="shot a" data-caption="Marking a paper: the tutor corrects the AI’s mark, and both marks stay on record. Demo data."><img src="shots/tuition-marking.webp" width="1500" height="925" loading="lazy" alt="Tuition Assistant question review where a tutor raised the AI’s mark from 1 to 3 out of 6 and left a note"></button>
         <button class="shot b" data-caption="A progress update for parents, with accuracy, estimated grades and mastery by topic. Demo data."><img src="shots/tuition-update.webp" width="1500" height="1411" loading="lazy" alt="Tuition Assistant family update showing 82% accuracy, an estimated grade of AL3 and mastery for five topics"></button>
         <img class="fore" src="art/estate-front.svg" alt="" loading="lazy">
-      </div>
+      </div></div>
       <div class="words">
         <header>
           <h3>Tuition Assistant</h3>
@@ -77,12 +90,12 @@
     </article>
 
     <article class="stop" id="cargoflow">
-      <div class="scene">
+      <div class="scene"><div class="deck">
         <img class="back" src="art/port-back.svg" alt="" loading="lazy">
         <button class="shot a" data-caption="One freight job, with every cost, sale and the margin left over. Sample data."><img src="shots/cargo-job.webp" width="1500" height="970" loading="lazy" alt="CargoFlow job screen listing cost lines, revenue lines and gross profit"></button>
         <button class="shot b" data-caption="The operations dashboard, with revenue and profit by job. Sample data."><img src="shots/cargo-dashboard.webp" width="1500" height="646" loading="lazy" alt="CargoFlow dashboard with job counts, a revenue chart and a profit by job chart"></button>
         <img class="fore" src="art/port-front.svg" alt="" loading="lazy">
-      </div>
+      </div></div>
       <div class="words">
         <header>
           <h3>CargoFlow</h3>
@@ -97,12 +110,12 @@
     </article>
 
     <article class="stop" id="project-inc">
-      <div class="scene">
+      <div class="scene"><div class="deck">
         <img class="back" src="art/street-back.svg" alt="" loading="lazy">
         <button class="shot a" data-caption="The home screen, with reminders for audits, licences and equipment, and expired licences flagged. Demo data."><img src="shots/inc-dashboard.webp" width="1500" height="896" loading="lazy" alt="Project INC home screen listing audits, licences marked as expired, and equipment due for maintenance"></button>
         <button class="shot b" data-caption="The licence register, one of the modules I developed. Demo data."><img src="shots/inc-licences.webp" width="1500" height="896" loading="lazy" alt="Project INC register of licences and permits with agencies, expiry dates and the people responsible"></button>
         <img class="fore" src="art/street-front.svg" alt="" loading="lazy">
-      </div>
+      </div></div>
       <div class="words">
         <header>
           <h3>Project INC</h3>
@@ -145,9 +158,15 @@
     </div>
   </section>
 
-  <section id="journey" class="journey">
-    <h2>The line so far</h2>
-    <p class="lede">Eight stations, starting with Project INC, and study running alongside.</p>
+  <section id="journey" class="journey listed">
+    <div class="ride"><div class="cabin">
+    <div class="view"></div>
+    <div class="sign">
+      <h2>The line so far</h2>
+      <p class="lede">Eight stations, starting with Project INC, and study running alongside.</p>
+      <button class="switch" type="button" hidden>Show as a list</button>
+      <button class="motion" type="button" hidden>Pause animation</button>
+    </div>
     <ol class="line">
       <li><span class="dot"></span><div><h3>Associates Consulting</h3><p class="when">Feb 2021 to Aug 2022</p><p>Full-stack developer on Project INC, taking ISO 9001:2015 records off paper.</p></div></li>
       <li><span class="dot"></span><div><h3>CSIT</h3><p class="when">Sep 2022 to Feb 2023</p><p>Cloud computing engineer intern. Assessed the security of Google Cloud Functions, and built a prototype that labels Gmail attachments with Cloud Vision.</p></div></li>
@@ -158,6 +177,8 @@
       <li><span class="dot"></span><div><h3>Plant Origin</h3><p class="when">May to Jul 2025</p><p>Business development in Bangkok. Launched the website and obtained a Singapore import licence.</p></div></li>
       <li><span class="dot"></span><div><h3>Aastar Trading</h3><p class="when">Dec 2025 to Jul 2026</p><p>Built two ERP modules end to end, and gave the frontend its first 1,200 or so automated tests.</p></div></li>
     </ol>
+    <nav class="map" aria-label="Stations" hidden></nav>
+    </div></div>
     <div class="study">
       <p class="sp"><strong>Singapore Polytechnic</strong> Diploma in Information Technology with Merit, 2020 to 2023</p>
       <p class="ntu"><strong>Nanyang Technological University</strong> Computer Science, 2023 to 2027 (expected)</p>

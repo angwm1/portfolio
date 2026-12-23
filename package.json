@@ -1,0 +1,14 @@
+{
+  "name": "portfolio",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "esbuild src/harbour.js src/line.js --bundle --splitting --format=esm --minify --target=es2022 --outdir=js --chunk-names=three",
+    "watch": "npm run build -- --watch",
+    "art": "node tools/draw-art.mjs"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2",
+    "three": "^0.188.0"
+  }
+}

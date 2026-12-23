@@ -1,16 +1,152 @@
+const still = matchMedia('(prefers-reduced-motion: reduce)');
+const root = document.documentElement;
+const saved = () => { try { return localStorage.getItem('motion'); } catch { return null; } };
+// Motion is on unless the visitor paused it here or asked their device for less
+let moving = saved() ? saved() === 'on' : !still.matches;
+
+const can3D = (() => {
+  if (navigator.connection?.saveData) return false;
+  try { return Boolean(document.createElement('canvas').getContext('webgl2')); } catch { return false; }
+})();
+
 // Hero depth: the name sinks behind the skyline as you scroll.
 const layers = [...document.querySelectorAll('.hero [data-depth]')].filter((el) => Number(el.dataset.depth));
-const still = matchMedia('(prefers-reduced-motion: reduce)');
 let queued = false;
 const drift = () => {
   queued = false;
-  const y = still.matches ? 0 : Math.min(scrollY, innerHeight);
+  const y = moving ? Math.min(scrollY, innerHeight) : 0;
   for (const el of layers) el.style.transform = `translateY(${(y * el.dataset.depth * 2).toFixed(1)}px)`;
 };
 addEventListener('scroll', () => {
   if (!queued) requestAnimationFrame(drift);
   queued = true;
 }, { passive: true });
+
+// The 3D harbour, loaded after the poster has painted
+let harbour;
+const setSail = async () => {
+  if (harbour || !can3D) return;
+  harbour = {};
+  try {
+    const { start } = await import('./js/harbour.js');
+    const host = document.querySelector('.harbour');
+    harbour = start(host);
+    harbour.setMoving(moving);
+    host.append(harbour.canvas);
+    document.querySelector('.hero').classList.add('sailing');
+  } catch (error) {
+    console.warn('3D harbour unavailable, keeping the poster', error);
+  }
+};
+
+// The train ride. The list in the page is the content; the ride only stages it.
+const journey = document.querySelector('.journey');
+const ride = journey.querySelector('.ride');
+const stations = [...journey.querySelectorAll('.line li')];
+const map = journey.querySelector('.map');
+const choice = journey.querySelector('.switch');
+let train;
+let asList = false;
+const rideTop = () => ride.getBoundingClientRect().top + scrollY;
+const rideLength = () => ride.offsetHeight - innerHeight;
+const showStop = (stop) => {
+  stations.forEach((li, i) => li.classList.toggle('here', i === stop));
+  [...map.children].forEach((b, i) => (i === stop ? b.setAttribute('aria-current', 'step') : b.removeAttribute('aria-current')));
+  journey.classList.toggle('dusk', stop > 5);
+};
+stations.forEach((li, i) => {
+  const b = document.createElement('button');
+  b.type = 'button';
+  b.setAttribute('aria-label', li.querySelector('h3').textContent);
+  b.title = li.querySelector('h3').textContent;
+  b.addEventListener('click', () => scrollTo({ top: rideTop() + (rideLength() * i) / (stations.length - 1), behavior: moving ? 'smooth' : 'auto' }));
+  map.append(b);
+});
+const follow = () => {
+  if (journey.classList.contains('riding')) train?.go?.(((scrollY - rideTop()) / rideLength()) * (stations.length - 1));
+};
+addEventListener('scroll', follow, { passive: true });
+addEventListener('resize', follow);
+
+const layout = () => {
+  const riding = can3D && moving && !asList && innerHeight >= 560;
+  journey.classList.toggle('riding', riding);
+  journey.classList.toggle('listed', !riding);
+  map.hidden = !riding;
+  choice.hidden = !can3D || !moving || innerHeight < 560;
+  choice.textContent = asList ? 'Ride the train instead' : 'Show as a list';
+};
+choice.addEventListener('click', () => {
+  asList = !asList;
+  layout();
+  if (!asList) board();
+  journey.scrollIntoView({ behavior: 'auto' });
+  follow();
+});
+const board = async () => {
+  if (train || !journey.classList.contains('riding')) return;
+  train = {};
+  try {
+    const { start } = await import('./js/line.js');
+    const host = journey.querySelector('.view');
+    train = start(host, { onStop: showStop });
+    host.append(train.canvas);
+    follow();
+  } catch (error) {
+    console.warn('3D ride unavailable, showing the list', error);
+    asList = true;
+    layout();
+    choice.hidden = true;
+  }
+};
+showStop(0);
+layout();
+new IntersectionObserver((entries, watch) => {
+  if (entries.some((e) => e.isIntersecting) && journey.classList.contains('riding')) {
+    watch.disconnect();
+    board();
+  }
+}, { rootMargin: '150% 0px' }).observe(journey);
+
+// Project scenes turn a little towards the pointer
+for (const scene of document.querySelectorAll('.scene')) {
+  const deck = scene.querySelector('.deck');
+  scene.addEventListener('pointermove', (e) => {
+    if (!moving || e.pointerType === 'touch') return;
+    const box = scene.getBoundingClientRect();
+    deck.style.setProperty('--ry', `${(((e.clientX - box.left) / box.width - 0.5) * 9).toFixed(2)}deg`);
+    deck.style.setProperty('--rx', `${((0.5 - (e.clientY - box.top) / box.height) * 6).toFixed(2)}deg`);
+  });
+  scene.addEventListener('pointerleave', () => {
+    deck.style.removeProperty('--ry');
+    deck.style.removeProperty('--rx');
+  });
+}
+
+// One button stops everything that moves on its own
+const toggles = document.querySelectorAll('.motion');
+const applyMotion = () => {
+  root.classList.toggle('pop', moving);
+  for (const b of toggles) b.textContent = moving ? 'Pause animation' : 'Play animation';
+  harbour?.setMoving?.(moving);
+  drift();
+};
+const flip = () => {
+  moving = !moving;
+  try { localStorage.setItem('motion', moving ? 'on' : 'off'); } catch { /* private mode */ }
+  applyMotion();
+  const before = journey.getBoundingClientRect();
+  layout();
+  // Keep the reader's place when the ride above them folds into a list
+  if (before.bottom < 0) scrollBy({ top: journey.getBoundingClientRect().bottom - before.bottom, behavior: 'instant' });
+  if (moving) { setSail(); board(); follow(); }
+};
+for (const b of toggles) {
+  b.hidden = !can3D;
+  b.addEventListener('click', flip);
+}
+applyMotion();
+if (moving) (window.requestIdleCallback ?? setTimeout)(setSail);
 
 // Screenshot viewer
 const viewer = document.querySelector('#viewer');

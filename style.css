@@ -70,6 +70,14 @@ a { color: inherit; text-underline-offset: 0.2em; }
 }
 .words { display: grid; grid-template-columns: 5fr 6fr; gap: 1rem clamp(2rem, 6vw, 6rem); padding-top: 2rem; }
 .words h3 { font-size: clamp(1.7rem, 3.2vw, 2.75rem); margin-bottom: 0.6rem; }
+.words h4 { margin: 0 0 0.7rem; font-size: 1.1rem; font-weight: 700; }
+.lessons { margin: 0; padding: 0; list-style: none; max-width: 62ch; }
+.lessons li + li { margin-top: 0.75rem; }
+@media (min-width: 761px) {
+  .words:has(aside) { grid-template-rows: auto 1fr; }
+  .words:has(aside) > div { grid-area: 1 / 2 / span 2; }
+  .words aside { grid-area: 2 / 1; padding-top: 1rem; }
+}
 .words p + p { margin-top: 0.9rem; }
 .words div p { max-width: 62ch; }
 .words .stack { font-weight: 600; }

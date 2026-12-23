@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en-SG">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ang Wei Ming, full-stack developer in Singapore</title>
+<meta name="description" content="Full-stack developer and Computer Science undergraduate at NTU. Compliance, freight, tuition and research software, from 2021 to now.">
+<meta name="theme-color" content="#7CC6B8">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%230B312E'/><circle cx='16' cy='17' r='9' fill='%23E4573D'/><path d='M0 22h32v10H0z' fill='%232A8A86'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Hanken+Grotesk:wght@400..700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#work">Skip to work</a>
+
+<header class="hero">
+  <img class="layer" data-depth="0" src="art/hero-sky.svg" alt="">
+  <nav aria-label="Main">
+    <a href="#work">Work</a>
+    <a href="#journey">Journey</a>
+    <a href="#about">About</a>
+    <a href="#contact">Contact</a>
+  </nav>
+  <h1 data-depth="0.16">Ang <span>Wei Ming</span></h1>
+  <img class="layer" data-depth="0.07" src="art/hero-city.svg" alt="">
+  <img class="layer front" data-depth="0" src="art/hero-trees.svg" alt="">
+  <p class="tagline">Full-stack developer in Singapore. I build the software that replaces the paperwork.</p>
+</header>
+
+<main>
+  <section id="work" class="work">
+    <div class="intro">
+      <h2>Selected work</h2>
+      <p>Four stops, newest first, back to the project where it all started. Select any screen for a closer look.</p>
+    </div>
+
+    <article class="stop" id="chatlog">
+      <div class="scene">
+        <img class="back" src="art/hive-back.svg" alt="" loading="lazy">
+        <button class="shot a" data-caption="Agreement by field, so researchers can see where annotators differ. Demo data."><img src="shots/chatlog-agreement.webp" width="948" height="502" loading="lazy" alt="ChatLog Annotator screen comparing how often annotators gave the same answer for each field"></button>
+        <button class="shot b tall" data-caption="An annotator’s list of assigned conversations. Demo data."><img src="shots/chatlog-worklist.webp" width="376" height="656" loading="lazy" alt="ChatLog Annotator worklist with search, filters and one completed conversation"></button>
+        <img class="fore" src="art/hive-front.svg" alt="" loading="lazy">
+      </div>
+      <div class="words">
+        <header>
+          <h3>ChatLog Annotator</h3>
+          <p class="when">Final-year project at NTU, May 2026 to now</p>
+        </header>
+        <div>
+          <p>A research platform for labelling conversations between students and educational chatbots. AI suggests labels, and a person accepts, edits or rejects each one.</p>
+          <p>I’m extending an earlier prototype with configurable datasets, reviewer approval, a way to resolve disagreements, and analytics that show how closely annotators agree.</p>
+          <p class="stack">Next.js, MongoDB, Docker, Azure</p>
+        </div>
+      </div>
+    </article>
+
+    <article class="stop" id="tuition">
+      <div class="scene">
+        <img class="back" src="art/estate-back.svg" alt="" loading="lazy">
+        <button class="shot a" data-caption="A progress report that a tutor can share with parents. Demo data."><img src="shots/tuition-report.webp" width="1220" height="900" loading="lazy" alt="Tuition Assistant progress report with accuracy, predicted grade and mastery by topic"></button>
+        <button class="shot b" data-caption="The tutor’s dashboard. Demo data."><img src="shots/tuition-dashboard.webp" width="1220" height="1230" loading="lazy" alt="Tuition Assistant dashboard with attempts, accuracy and a weekly trend"></button>
+        <img class="fore" src="art/estate-front.svg" alt="" loading="lazy">
+      </div>
+      <div class="words">
+        <header>
+          <h3>Tuition Assistant</h3>
+          <p class="when">My own product, May 2025 to now</p>
+        </header>
+        <div>
+          <p>I’ve been tutoring since 2016, so I know the admin that follows every lesson. This is an AI platform for private tutors that covers lesson records, quizzes, progress reports for parents, and invoicing.</p>
+          <p>Background jobs, AI cost tracking and automated release checks run behind it, backed by more than 1,100 test files.</p>
+          <p class="stack">Next.js, Fastify, PostgreSQL, Redis, AWS S3, Stripe</p>
+        </div>
+      </div>
+    </article>
+
+    <article class="stop" id="cargoflow">
+      <div class="scene">
+        <img class="back" src="art/port-back.svg" alt="" loading="lazy">
+        <button class="shot a" data-caption="One freight job, with every cost, sale and the margin left over. Sample data."><img src="shots/cargo-job.webp" width="1500" height="1003" loading="lazy" alt="CargoFlow job screen listing cost lines, revenue lines and gross profit"></button>
+        <button class="shot b" data-caption="The tax invoice that CargoFlow produces from a job. Sample data."><img src="shots/cargo-invoice.webp" width="1500" height="851" loading="lazy" alt="Sample tax invoice generated by CargoFlow"></button>
+        <img class="fore" src="art/port-front.svg" alt="" loading="lazy">
+      </div>
+      <div class="words">
+        <header>
+          <h3>CargoFlow</h3>
+          <p class="when">My own product, February to November 2026</p>
+        </header>
+        <div>
+          <p>Small freight forwarders need to know whether a shipment made money. CargoFlow tracks every cost and sale on a job, in whichever currency it arrived, and keeps the profit up to date.</p>
+          <p>It serves many companies from one system, with approvals, invoicing, audit logs and seven user roles.</p>
+          <p class="stack">NestJS, React, PostgreSQL, Redis, Stripe</p>
+        </div>
+      </div>
+    </article>
+
+    <article class="stop" id="project-inc">
+      <div class="scene">
+        <img class="back" src="art/street-back.svg" alt="" loading="lazy">
+        <button class="shot a" data-caption="A SWOT analysis with its approval history, as ISO 9001 clause 4.1 calls for. Demo data."><img src="shots/inc-swot.webp" width="1500" height="711" loading="lazy" alt="Project INC screen showing an approved SWOT table with strengths and weaknesses"></button>
+        <button class="shot b" data-caption="Equipment maintenance, one of the modules I developed. Demo data."><img src="shots/inc-equipment.webp" width="1500" height="764" loading="lazy" alt="Project INC screen for managing equipment maintenance categories"></button>
+        <img class="fore" src="art/street-front.svg" alt="" loading="lazy">
+      </div>
+      <div class="words">
+        <header>
+          <h3>Project INC</h3>
+          <p class="when">Associates Consulting, February 2021 to August 2022</p>
+        </header>
+        <div>
+          <p>Where it started. ISO 9001:2015 asks a company to prove how it manages quality, and for many that proof lives in paper files. With a development team, I built a system that moves those records online.</p>
+          <p>Together we covered risk registers, staff training and inductions, internal audits, management reviews and support tickets. Key documents are edited, submitted, then approved or rejected, with older versions archived.</p>
+          <p>I developed the equipment maintenance and licence tracking modules, and the multi-level permissions that give each admin different access.</p>
+          <p>In October 2026 I went back and modernised it, with PostgreSQL, TypeScript, Docker and automated tests.</p>
+          <p class="stack">React, Node.js, AWS</p>
+        </div>
+      </div>
+    </article>
+
+    <div class="more">
+      <h2>Shorter trips</h2>
+      <dl>
+        <div><dt>Autonomous robot car</dt><dd>An NTU team project where I was the main code contributor. The car plans its own route and recognises images, with an Android app to control it. Python, C and Kotlin.</dd></div>
+        <div><dt>Quintet Condo Manager</dt><dd>A resident portal for a 459-unit condominium, with facility bookings, deposits, fault reports and visitor QR passes. Currently in validation.</dd></div>
+        <div><dt>MakanSave</dt><dd>A prototype deals platform and point-of-sale app for small food businesses. It works offline and takes PayNow QR payments.</dd></div>
+        <div><dt>PaperPulse</dt><dd>A pipeline that collects AI papers from arXiv, ranks them, and writes a weekly digest.</dd></div>
+        <div><dt>PCOS Navigator</dt><dd>A screening-support demo built with a teammate for Biohackathon 2026. It scored 0.95 AUROC on a 109-patient held-out test set.</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section id="journey" class="journey">
+    <h2>The line so far</h2>
+    <p class="lede">Eight stations, starting with Project INC, and study running alongside.</p>
+    <ol class="line">
+      <li><span class="dot"></span><div><h3>Associates Consulting</h3><p class="when">Feb 2021 to Aug 2022</p><p>Full-stack developer on Project INC, taking ISO 9001:2015 records off paper.</p></div></li>
+      <li><span class="dot"></span><div><h3>CSIT</h3><p class="when">Sep 2022 to Feb 2023</p><p>Cloud computing engineer intern at the Centre for Strategic Infocomm Technologies.</p></div></li>
+      <li><span class="dot"></span><div><h3>Kemp Studios</h3><p class="when">May to Jul 2024</p><p>Technical lead on a walking-event app with over 3,000 weekly users.</p></div></li>
+      <li><span class="dot"></span><div><h3>DoctorNowSG</h3><p class="when">Jul to Dec 2024</p><p>Led development of a multilingual medical tourism app reaching clients in 3 countries.</p></div></li>
+      <li><span class="dot"></span><div><h3>NTU Product Club</h3><p class="when">Dec 2024 to Feb 2025</p><p>Led and trained 4 developers to build the club’s website.</p></div></li>
+      <li><span class="dot"></span><div><h3>Venturbuild</h3><p class="when">Feb to Jul 2025</p><p>Built a platform that connects researchers with entrepreneurs.</p></div></li>
+      <li><span class="dot"></span><div><h3>Plant Origin</h3><p class="when">May to Jul 2025</p><p>Business development in Bangkok. Launched the website and obtained a Singapore import licence.</p></div></li>
+      <li><span class="dot"></span><div><h3>Aastar Trading</h3><p class="when">Dec 2025 to Jul 2026</p><p>Built two ERP modules end to end, and gave the frontend its first 1,200 or so automated tests.</p></div></li>
+    </ol>
+    <div class="study">
+      <p class="sp"><strong>Singapore Polytechnic</strong> Diploma in Information Technology with Merit, 2020 to 2023</p>
+      <p class="ntu"><strong>Nanyang Technological University</strong> Computer Science, 2023 to 2027 (expected)</p>
+    </div>
+  </section>
+
+  <section id="about" class="about">
+    <h2>About</h2>
+    <div>
+      <p class="big">I like taking a product from an idea to something people actually use.</p>
+      <p>I’m a Computer Science undergraduate at NTU. I’ve led small development teams, released Flutter apps on the App Store and Google Play, and worked on systems for compliance, medical tourism and commodity trading.</p>
+      <p>I’ve also been a tutor since 2016. It taught me to explain complicated things simply, which turns out to be most of the job.</p>
+    </div>
+    <dl class="kit">
+      <div><dt>Languages</dt><dd>TypeScript, JavaScript, C#, Python, SQL, Dart, Go, Java, C</dd></div>
+      <div><dt>Frontend and mobile</dt><dd>React, Next.js, Tailwind CSS, Flutter, React Native</dd></div>
+      <div><dt>Backend</dt><dd>Node.js, NestJS, Fastify, Express, ASP.NET Core</dd></div>
+      <div><dt>Data and AI</dt><dd>PostgreSQL, MySQL, Oracle, MongoDB, Redis, XGBoost, LLM APIs</dd></div>
+      <div><dt>Testing and delivery</dt><dd>Playwright, Vitest, xUnit, Docker, GitHub Actions, AWS, Vercel</dd></div>
+    </dl>
+  </section>
+</main>
+
+<footer id="contact">
+  <h2>Still running it on paper? Let’s talk.</h2>
+  <ul>
+    <li><a href="mailto:angwm555@gmail.com">angwm555@gmail.com</a></li>
+    <li><a href="https://www.linkedin.com/in/ang-w-391a8b124">LinkedIn</a></li>
+    <li><a href="https://github.com/angwm1">GitHub</a></li>
+  </ul>
+</footer>
+
+<dialog id="viewer" aria-label="Screenshot">
+  <form method="dialog"><button>Close</button></form>
+  <img alt="">
+  <p></p>
+</dialog>
+<script src="script.js" defer></script>
+</body>
+</html>

@@ -152,15 +152,18 @@
           <h3>What I built</h3>
           <ul class="lessons">
             <li><strong>Two finance modules, end to end.</strong> They track money the company expects and money it receives, from the React screens to the ASP.NET Core APIs, database, role-based access, email notifications and tests.</li>
+            <li><strong>A menu people can find things in.</strong> Pages were buried in nested groups. My first redesign moved the menu to the top of the page. After my supervisor’s feedback I kept the familiar sidebar, but gave it quick search and panels that show every page in a section at once.</li>
+            <li><strong>Customer records without duplicates.</strong> In my last weeks I rebuilt how customers are added and edited. Names are now compared with similar ones in every company on the system: near-identical matches are blocked, and possible ones ask you to confirm.</li>
             <li><strong>The frontend’s first automated tests.</strong> I wrote about 1,200 across 236 files, reaching around 35% coverage.</li>
             <li><strong>One date picker instead of many.</strong> Several overlapping date components had let invalid dates be saved. I replaced them with a single one that checks what you type or paste.</li>
-            <li><strong>A cleaner codebase.</strong> I worked through 2,555 lint errors and 5,357 warnings, and started the upgrade from React Router 6 to 7.</li>
+            <li><strong>A cleaner codebase.</strong> I worked through 2,555 lint errors and 5,357 warnings, and upgraded the app from React Router 6 to 7.</li>
           </ul>
           <h3>What it taught me</h3>
           <ul class="lessons">
             <li><strong>Count the queries: the N+1 problem.</strong> One report had to fill in missing freight costs from similar past shipments. Checking them one at a time, 200 rows with 10 possible matches each would mean about 2,200 trips to the database. I batched the lookups instead, so the number of queries doesn’t grow with every row.</li>
             <li><strong>Code that works may not scale.</strong> Another report loaded every record before showing anything. I moved the paging into the Oracle query, so each request fetches only the page on screen.</li>
             <li><strong>Save everything or nothing.</strong> When a file upload failed, the record had already been saved without its attachment. I put the form and files into one request and one database transaction. If any step fails, the data rolls back and the new files are deleted.</li>
+            <li><strong>Never trust the browser.</strong> Reversing a payment could show an error and still leave the record half changed, because the server believed what an out-of-date page told it. The server now checks the real record before touching anything, and undoes the earlier step if a later one fails.</li>
             <li><strong>Doubt the documentation.</strong> An outside API kept rejecting requests that matched its manual exactly. A colleague and I finally found the cause in years-old emails: one letter in the wrong case.</li>
             <li><strong>Keep pull requests small.</strong> One of mine grew to 588 files and was nearly impossible to review. I cut it back to just the tests, and learnt to keep each change to one task.</li>
             <li><strong>Understand the business first.</strong> I told my supervisor that estimating freight costs didn’t fix the real cause, which was that they weren’t being entered. My supervisor agreed, but users still wanted the feature, so I built it carefully. Most of the difficulty in enterprise software is in the business rules, not the algorithms.</li>
@@ -222,7 +225,7 @@
       <li><span class="dot"></span><div><h3>NTU Product Club</h3><p class="when">Dec 2024 to Feb 2025</p><p>Led and trained 4 developers to build the club’s website.</p></div></li>
       <li><span class="dot"></span><div><h3>Venturbuild</h3><p class="when">Feb to Jul 2025</p><p>Built a platform that connects researchers with entrepreneurs.</p></div></li>
       <li><span class="dot"></span><div><h3>Plant Origin</h3><p class="when">May to Jul 2025</p><p>Business development in Bangkok. Launched the website and obtained a Singapore import licence.</p></div></li>
-      <li><span class="dot"></span><div><h3>Aastar Trading</h3><p class="when">Dec 2025 to Jul 2026</p><p>Built two ERP modules end to end, and gave the frontend its first 1,200 or so automated tests.</p></div></li>
+      <li><span class="dot"></span><div><h3>Aastar Trading</h3><p class="when">Dec 2025 to Jul 2026</p><p>Built two ERP modules end to end, redesigned the menu, and gave the frontend its first 1,200 or so automated tests.</p></div></li>
     </ol>
     <nav class="map" aria-label="Stations" hidden></nav>
     </div></div>

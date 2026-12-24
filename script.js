@@ -59,8 +59,8 @@ if (journey) {
   stations.forEach((li, i) => {
     const b = document.createElement('button');
     b.type = 'button';
-    b.setAttribute('aria-label', li.querySelector('h3').textContent);
-    b.title = li.querySelector('h3').textContent;
+    b.setAttribute('aria-label', li.querySelector('h2').textContent);
+    b.title = li.querySelector('h2').textContent;
     b.addEventListener('click', () => scrollTo({ top: rideTop() + (rideLength() * i) / (stations.length - 1), behavior: moving ? 'smooth' : 'auto' }));
     map.append(b);
   });
@@ -171,6 +171,18 @@ for (const film of document.querySelectorAll('.film')) {
     box.append(frame);
     film.replaceWith(box);
     frame.focus();
+  });
+}
+
+// Copying helps anyone whose browser has no email app set up
+const copy = document.querySelector('.copy');
+if (navigator.clipboard) {
+  copy.hidden = false;
+  copy.addEventListener('click', async () => {
+    let said = 'Copied';
+    try { await navigator.clipboard.writeText('angwm555@gmail.com'); } catch { said = 'Couldn’t copy'; }
+    copy.textContent = said;
+    setTimeout(() => { copy.textContent = 'Copy email'; }, 2500);
   });
 }
 

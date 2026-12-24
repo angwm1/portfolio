@@ -18,9 +18,8 @@
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Ang Wei Ming","jobTitle":"Full-stack developer","url":"https://angwm1.github.io/portfolio/","address":{"@type":"PostalAddress","addressCountry":"SG"},"alumniOf":[{"@type":"CollegeOrUniversity","name":"Singapore Polytechnic"}],"affiliation":{"@type":"CollegeOrUniversity","name":"Nanyang Technological University"},"sameAs":["https://github.com/angwm1","https://www.linkedin.com/in/ang-w-391a8b124"]}</script>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%230B312E'/><circle cx='16' cy='17' r='9' fill='%23E4573D'/><path d='M0 22h32v10H0z' fill='%232A8A86'/></svg>">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Hanken+Grotesk:wght@400..700&display=swap">
+<link rel="preload" href="./fonts/hanken-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="./fonts/dela-gothic-one.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="./style.css">
 <script>
 // The site used to be one page: send its old #links to the pages they became
@@ -52,14 +51,16 @@
 <section class="tiles">
 <h2>Start here</h2>
 <a class="tile" href="./projects/tuition-assistant/">
-<span class="poster"><img class="back" src="./art/estate-back.svg" alt="" loading="lazy"><img class="screen" src="./shots/tuition-update.webp" width="1500" height="1411" alt="" loading="lazy"><img class="fore" src="./art/estate-front.svg" alt="" loading="lazy"></span>
+<span class="poster"><img class="back" src="./art/estate-back.svg" alt="" loading="lazy"><img class="screen" src="./shots/tuition-update.webp" srcset="./shots/small/tuition-update.webp 720w, ./shots/tuition-update.webp 1500w" sizes="(max-width: 760px) 72vw, 31vw" width="1500" height="1411" alt="" loading="lazy"><img class="fore" src="./art/estate-front.svg" alt="" loading="lazy"></span>
 <strong>Tuition Assistant</strong>
 <span>My AI platform for private tutors: lessons, quizzes, parent reports and invoicing.</span>
+<span class="built">Next.js, Fastify, PostgreSQL</span>
 </a>
 <a class="tile" href="./projects/project-inc/">
-<span class="poster"><img class="back" src="./art/street-back.svg" alt="" loading="lazy"><img class="screen" src="./shots/inc-dashboard.webp" width="1500" height="896" alt="" loading="lazy"><img class="fore" src="./art/street-front.svg" alt="" loading="lazy"></span>
+<span class="poster"><img class="back" src="./art/street-back.svg" alt="" loading="lazy"><img class="screen" src="./shots/inc-dashboard.webp" srcset="./shots/small/inc-dashboard.webp 720w, ./shots/inc-dashboard.webp 1500w" sizes="(max-width: 760px) 72vw, 31vw" width="1500" height="896" alt="" loading="lazy"><img class="fore" src="./art/street-front.svg" alt="" loading="lazy"></span>
 <strong>Project INC</strong>
 <span>Where it started: taking ISO 9001:2015 off paper, while still a student.</span>
+<span class="built">React, Node.js, AWS</span>
 </a>
 <p class="onward"><a href="projects/">See all the projects</a></p>
 </section>
@@ -81,7 +82,7 @@
 <footer id="contact">
   <h2>Still running it on paper? Let’s talk.</h2>
   <ul>
-    <li><a href="mailto:angwm555@gmail.com">angwm555@gmail.com</a></li>
+    <li><a href="mailto:angwm555@gmail.com">angwm555@gmail.com</a> <button class="copy" type="button" aria-live="polite" hidden>Copy email</button></li>
     <li><a href="https://www.linkedin.com/in/ang-w-391a8b124">LinkedIn</a></li>
     <li><a href="https://github.com/angwm1">GitHub</a></li>
   </ul>

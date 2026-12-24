@@ -8,10 +8,10 @@ const from = join(top, 'src', 'pages');
 const site = 'https://angwm1.github.io/portfolio/';
 const menu = [['projects', 'Projects'], ['experience', 'Experience'], ['journey', 'Journey'], ['about', 'About']];
 const tiles = {
-  chatlog: ['hive', 'chatlog-agreement', 948, 502, 'ChatLog Annotator', 'Labels student and chatbot conversations, with AI suggesting and people deciding.'],
-  'tuition-assistant': ['estate', 'tuition-update', 1500, 1411, 'Tuition Assistant', 'My AI platform for private tutors: lessons, quizzes, parent reports and invoicing.'],
-  cargoflow: ['port', 'cargo-job', 1500, 970, 'CargoFlow', 'Tells a freight forwarder whether a shipment made money.'],
-  'project-inc': ['street', 'inc-dashboard', 1500, 896, 'Project INC', 'Where it started: taking ISO 9001:2015 off paper, while still a student.'],
+  chatlog: ['hive', 'chatlog-agreement', 948, 502, 'ChatLog Annotator', 'Labels student and chatbot conversations, with AI suggesting and people deciding.', 'Next.js, MongoDB, Docker'],
+  'tuition-assistant': ['estate', 'tuition-update', 1500, 1411, 'Tuition Assistant', 'My AI platform for private tutors: lessons, quizzes, parent reports and invoicing.', 'Next.js, Fastify, PostgreSQL'],
+  cargoflow: ['port', 'cargo-job', 1500, 970, 'CargoFlow', 'Tells a freight forwarder whether a shipment made money.', 'NestJS, React, PostgreSQL'],
+  'project-inc': ['street', 'inc-dashboard', 1500, 896, 'Project INC', 'Where it started: taking ISO 9001:2015 off paper, while still a student.', 'React, Node.js, AWS'],
 };
 
 const pages = readdirSync(from, { recursive: true }).filter((f) => f.endsWith('index.html')).map((f) => {
@@ -30,11 +30,12 @@ ${menu.map(([to, name]) => {
 <a class="talk" href="#contact">Contact</a>
 </nav>`;
 const tile = (root, name) => {
-  const [art, shot, w, h, title, line] = tiles[name];
+  const [art, shot, w, h, title, line, stack] = tiles[name];
   return `<a class="tile" href="${root}projects/${name}/">
-<span class="poster"><img class="back" src="${root}art/${art}-back.svg" alt="" loading="lazy"><img class="screen" src="${root}shots/${shot}.webp" width="${w}" height="${h}" alt="" loading="lazy"><img class="fore" src="${root}art/${art}-front.svg" alt="" loading="lazy"></span>
+<span class="poster"><img class="back" src="${root}art/${art}-back.svg" alt="" loading="lazy"><img class="screen" src="${root}shots/${shot}.webp" srcset="${root}shots/small/${shot}.webp 720w, ${root}shots/${shot}.webp ${w}w" sizes="(max-width: 760px) 72vw, 31vw" width="${w}" height="${h}" alt="" loading="lazy"><img class="fore" src="${root}art/${art}-front.svg" alt="" loading="lazy"></span>
 <strong>${title}</strong>
 <span>${line}</span>
+<span class="built">${stack}</span>
 </a>`;
 };
 

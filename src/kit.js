@@ -17,6 +17,13 @@ export const random = (seed) => {
   return (a = 0, b = 1) => a + next() * (b - a);
 };
 export const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+// Hands the page back to the visitor between pieces of building work, so taps and scrolling never wait long
+let since = 0;
+export const rest = async () => {
+  if (performance.now() - since < 8) return;
+  await (globalThis.scheduler?.yield?.() ?? new Promise((done) => { setTimeout(done); }));
+  since = performance.now();
+};
 export const smooth = (t) => t * t * (3 - 2 * t);
 
 // Collects coloured shapes and merges them, so a whole building costs one draw call
@@ -67,15 +74,19 @@ export class Kit {
   }
 }
 
-// Draws only while the canvas is on screen. `frame(time, dt, moving)` runs before each draw.
-export function stage(host, { scene, camera, fit, frame }) {
+// Resolves once the scene is ready to draw, then draws only while the canvas is on screen.
+// `frame(time, dt, moving)` runs before each draw.
+export async function stage(host, { scene, camera, fit, frame, from = 0 }) {
+  await rest();
   const renderer = new WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'low-power' });
   const canvas = renderer.domElement;
   canvas.setAttribute('aria-hidden', 'true');
+  await rest();
+  await renderer.compileAsync(scene, camera);
   let visible = false;
   let moving = true;
   let last = 0;
-  let time = 0;
+  let time = from;
   let queued = 0;
   let ratio = Math.min(devicePixelRatio, 1.75);
   let slow = 0;

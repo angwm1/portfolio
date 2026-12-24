@@ -211,7 +211,10 @@ a.film:hover span::before { border-left-color: var(--jungle); }
 .riding { padding-top: 0; }
 .riding .ride { height: calc(100svh + 7 * 75svh); margin-inline: calc(var(--gutter) * -1); }
 .riding .cabin { position: sticky; top: 0; height: 100svh; overflow: hidden; }
-.riding .view { position: absolute; inset: 0; }
+.riding .view { position: absolute; inset: 0; background: #9fd3c0 url("art/ride-wide.webp") 50% 50% / cover; }
+@media (max-aspect-ratio: 1) { .riding .view { background-image: url("art/ride-tall.webp"); } }
+.view canvas { opacity: 0; transition: opacity 0.7s; }
+.view.aboard canvas { opacity: 1; }
 .riding .sign { position: absolute; left: var(--gutter); top: clamp(1.5rem, 5svh, 3.5rem); max-width: min(48rem, 100% - 2 * var(--gutter)); color: var(--jungle); transition: color 0.6s; }
 .riding.dusk .sign { color: #fff; }
 .riding .sign .lede { display: none; }

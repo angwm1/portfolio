@@ -12,6 +12,8 @@ My portfolio site, styled as a vintage travel poster of Singapore, with 3D scene
 - `shots/`: project screenshots, demo data only. `shots/small/` holds 720px copies for tiles and cards
 - `fonts/`: Dela Gothic One and Hanken Grotesk, with their licences
 
+The 3D starts once the page has loaded and gone quiet, built in short steps so it never holds up taps or scrolling. Until then `art/hero-city.svg` and `art/ride-*.webp` (stills of the first station) stand in.
+
 The 3D is skipped for visitors who ask for reduced motion or data saving, or whose browser has no WebGL.
 
 Preview it with `python -m http.server 4173`.

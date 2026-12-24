@@ -4,10 +4,15 @@ const saved = () => { try { return localStorage.getItem('motion'); } catch { ret
 // Motion is on unless the visitor paused it here or asked their device for less
 let moving = saved() ? saved() === 'on' : !still.matches;
 
-const can3D = (() => {
-  if (navigator.connection?.saveData) return false;
-  try { return Boolean(document.createElement('canvas').getContext('webgl2')); } catch { return false; }
-})();
+// Only a hint: opening a real WebGL context here would hold up the page. A scene that can't start keeps its artwork
+const can3D = !navigator.connection?.saveData && 'WebGL2RenderingContext' in window;
+
+// The 3D waits until everything else has loaded and the browser has nothing better to do
+const usable = new Promise((done) => {
+  const settle = () => (window.requestIdleCallback ? requestIdleCallback(done, { timeout: 3000 }) : setTimeout(done, 300));
+  if (document.readyState === 'complete') settle();
+  else addEventListener('load', settle, { once: true });
+});
 
 // Hero depth: the name sinks behind the skyline as you scroll.
 const layers = [...document.querySelectorAll('.hero [data-depth]')].filter((el) => Number(el.dataset.depth));
@@ -22,20 +27,22 @@ addEventListener('scroll', () => {
   queued = true;
 }, { passive: true });
 
-// The 3D harbour, loaded after the poster has painted
+// The 3D harbour. The drawn city stands in until it is ready
 let harbour;
 const setSail = async () => {
   if (harbour || !can3D || !document.querySelector('.harbour')) return;
   harbour = {};
+  await usable;
   try {
     const { start } = await import('./js/harbour.js');
     const host = document.querySelector('.harbour');
-    harbour = start(host);
+    harbour = await start(host);
     harbour.setMoving(moving);
     host.append(harbour.canvas);
     document.querySelector('.hero').classList.add('sailing');
   } catch (error) {
     console.warn('3D harbour unavailable, keeping the poster', error);
+    for (const b of toggles) b.hidden = true;
   }
 };
 
@@ -54,7 +61,7 @@ if (journey) {
   const showStop = (stop) => {
     stations.forEach((li, i) => li.classList.toggle('here', i === stop));
     [...map.children].forEach((b, i) => (i === stop ? b.setAttribute('aria-current', 'step') : b.removeAttribute('aria-current')));
-    journey.classList.toggle('dusk', stop > 5);
+    journey.classList.toggle('dusk', stop > 5 && Boolean(train?.go));
   };
   stations.forEach((li, i) => {
     const b = document.createElement('button');
@@ -65,7 +72,10 @@ if (journey) {
     map.append(b);
   });
   const follow = () => {
-    if (journey.classList.contains('riding')) train?.go?.(((scrollY - rideTop()) / rideLength()) * (stations.length - 1));
+    if (!journey.classList.contains('riding')) return;
+    const at = ((scrollY - rideTop()) / rideLength()) * (stations.length - 1);
+    if (train?.go) train.go(at);
+    else showStop(Math.min(stations.length - 1, Math.max(0, Math.round(at))));
   };
   addEventListener('scroll', follow, { passive: true });
   addEventListener('resize', follow);
@@ -88,11 +98,13 @@ if (journey) {
   const board = async () => {
     if (train || !journey.classList.contains('riding')) return;
     train = {};
+    await usable;
     try {
       const { start } = await import('./js/line.js');
       const host = journey.querySelector('.view');
-      train = start(host, { onStop: showStop });
+      train = await start(host, { onStop: showStop });
       host.append(train.canvas);
+      requestAnimationFrame(() => requestAnimationFrame(() => host.classList.add('aboard')));
       follow();
     } catch (error) {
       console.warn('3D ride unavailable, showing the list', error);
@@ -153,7 +165,7 @@ for (const b of toggles) {
   b.addEventListener('click', flip);
 }
 applyMotion();
-if (moving) (window.requestIdleCallback ?? setTimeout)(setSail);
+if (moving) setSail();
 
 // Videos load from YouTube only when asked for; without JavaScript the link opens YouTube
 for (const film of document.querySelectorAll('.film')) {

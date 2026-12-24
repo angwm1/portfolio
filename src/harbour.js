@@ -3,7 +3,7 @@ import {
   AmbientLight, CircleGeometry, Color, DirectionalLight, Group, Mesh, MeshBasicMaterial, PerspectiveCamera,
   PlaneGeometry, Scene, ShaderMaterial, TorusGeometry,
 } from 'three';
-import { Kit, clamp, random, stage } from './kit.js';
+import { Kit, clamp, random, rest, stage } from './kit.js';
 
 const water = new ShaderMaterial({
   uniforms: { t: { value: 0 }, base: { value: new Color('#2a8a86') }, dark: { value: new Color('#1f706f') }, light: { value: new Color('#6fbfae') }, sun: { value: new Color('#e4573d') } },
@@ -86,7 +86,7 @@ const ship = () => {
   return k.box(1.7, 3.6, 2.2, '#f7efd6', -5.2, 1.3).box(1.76, 0.35, 2.26, '#12463f', -5.2, 4).tube(0.35, 0.4, 1.1, '#e4573d', -5.6, 4.9);
 };
 
-export function start(host) {
+export async function start(host) {
   const scene = new Scene();
   const camera = new PerspectiveCamera(30, 1, 1, 260);
   scene.add(new AmbientLight('#dff3e6', 1.9));
@@ -104,7 +104,8 @@ export function start(host) {
 
   // Everything that rises out of the bay when the page opens: [object, x, z, delay, turn]
   const rising = [];
-  const place = (object, x, z, delay = 0, ry = 0) => {
+  const place = async (object, x, z, delay = 0, ry = 0) => {
+    await rest();
     const g = new Group();
     g.add(object.mesh ? object.mesh() : object);
     g.position.set(x, 0, z);
@@ -116,33 +117,37 @@ export function start(host) {
   const bank = new Kit().box(100, 0.7, 14, '#12463f', 0, 0, -9);
   const rnd = random(11);
   for (let i = 0; i < 90; i++) bank.ball(rnd(0.5, 1.15), rnd() > 0.5 ? '#2e7f68' : '#1b5f50', rnd(-48, 48), 1, rnd(-3.6, -2.2), { sy: 0.8 });
+  await rest();
   scene.add(bank.mesh());
 
   const line = '#8fcfc0';
-  [[-15, 9, 2.6, 0, -8], [-11.6, 12, 2.8, 3, -7], [-8, 16.2, 3.2, 0, -9], [-4.8, 13.4, 2.7, 0, -6], [-1.6, 17.4, 3.1, 3, -9.5], [1.8, 14.6, 2.9, 0, -6.5], [4.8, 11, 2.6, 0, -8], [-18.4, 7, 2.4, 0, -10], [-6.4, 11, 2.2, 0, -4.4]]
-    .forEach(([x, h, w, spire, z], i) => place(tower(w, h, w, i % 3 ? '#2f8580' : '#23716f', line, spire), x, z, i * 0.09, (i % 4) * 0.12 - 0.15));
-  place(sands(), 14, -8, 0.5, -0.16);
-  place(lotus(), 6.4, -2.6, 0.9);
-  place(supertree(6.4), 25, -4, 0.8);
-  place(supertree(8.2), 28, -6, 0.95);
-  place(supertree(5.2), 22.6, -2.6, 1.1);
-  place(crane(), -36, -6, 0.6);
-  place(crane(), -43, -8, 0.7);
+  const towers = [[-15, 9, 2.6, 0, -8], [-11.6, 12, 2.8, 3, -7], [-8, 16.2, 3.2, 0, -9], [-4.8, 13.4, 2.7, 0, -6], [-1.6, 17.4, 3.1, 3, -9.5], [1.8, 14.6, 2.9, 0, -6.5], [4.8, 11, 2.6, 0, -8], [-18.4, 7, 2.4, 0, -10], [-6.4, 11, 2.2, 0, -4.4]];
+  for (const [i, [x, h, w, spire, z]] of towers.entries()) await place(tower(w, h, w, i % 3 ? '#2f8580' : '#23716f', line, spire), x, z, i * 0.09, (i % 4) * 0.12 - 0.15);
+  await place(sands(), 14, -8, 0.5, -0.16);
+  await place(lotus(), 6.4, -2.6, 0.9);
+  await place(supertree(6.4), 25, -4, 0.8);
+  await place(supertree(8.2), 28, -6, 0.95);
+  await place(supertree(5.2), 22.6, -2.6, 1.1);
+  await place(crane(), -36, -6, 0.6);
+  await place(crane(), -43, -8, 0.7);
 
   const frameOfWheel = new Kit().rod([0, 7.6, 0], [-3, 0, 0], 0.4, '#f7efd6').rod([0, 7.6, 0], [3, 0, 0], 0.4, '#f7efd6');
-  const flyer = place(frameOfWheel, -25, -5, 0.3, 0.35);
+  const flyer = await place(frameOfWheel, -25, -5, 0.3, 0.35);
   const wheel = new Kit().add(new TorusGeometry(6.4, 0.16, 5, 56), '#f7efd6').add(new TorusGeometry(5.9, 0.09, 4, 56), '#f7efd6');
   for (let i = 0; i < 28; i++) {
     const a = (i / 28) * Math.PI * 2;
     if (i % 2) wheel.rod([0, 0, 0], [Math.cos(a) * 6, Math.sin(a) * 6, 0], 0.05, '#f7efd6');
     else wheel.box(0.75, 0.55, 0.6, i % 4 ? '#facb74' : '#e4573d', Math.cos(a) * 6.9, Math.sin(a) * 6.9 - 0.27);
   }
+  await rest();
   const wheelMesh = wheel.mesh();
   wheelMesh.position.set(0, 7.6, 0.4);
   flyer.add(wheelMesh);
 
+  await rest();
   const freighter = ship().mesh();
   freighter.position.z = 7;
+  await rest();
   const boat = new Kit().box(3.2, 0.5, 1.1, '#a8321c', 0, 0.1).box(2, 0.7, 0.9, '#f7efd6', -0.2, 0.6).box(2.4, 0.15, 1.2, '#12463f', -0.2, 1.3).mesh();
   boat.position.z = 12.5;
   scene.add(freighter, boat);
@@ -162,7 +167,9 @@ export function start(host) {
   const now = { ...aim };
   let distance = 62;
   let lift = 0;
-  const api = stage(host, {
+  const api = await stage(host, {
+    // The drawn city has been standing here already, so the 3D one starts risen
+    from: 4,
     scene,
     camera,
     fit(w, h) {

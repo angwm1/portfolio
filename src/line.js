@@ -1,6 +1,6 @@
 // The journey: a train that runs through eight stations as you scroll.
 import { AmbientLight, CatmullRomCurve3, Color, DirectionalLight, Fog, Group, PerspectiveCamera, Scene, TorusGeometry, Vector3 } from 'three';
-import { Kit, clamp, glow, ink, random, smooth, stage } from './kit.js';
+import { Kit, clamp, glow, ink, random, rest, smooth, stage } from './kit.js';
 
 const GAP = 36;
 const DECK = 4;
@@ -91,7 +91,7 @@ const landmarks = [
 // Eight stops from morning to night: [sky, light strength]
 const skies = [['#9fd3c0', 1], ['#7cc6b8', 1], ['#7cc6b8', 1], ['#f3d9a0', 0.95], ['#f2ab7c', 0.88], ['#c9748a', 0.75], ['#6b4a8c', 0.6], ['#2a2a5e', 0.48]].map(([c, s]) => [new Color(c), s]);
 
-export function start(host, { onStop }) {
+export async function start(host, { onStop }) {
   const scene = new Scene();
   scene.background = new Color(skies[0][0]);
   scene.fog = new Fog(skies[0][0], 48, 116);
@@ -107,11 +107,16 @@ export function start(host, { onStop }) {
   curve.arcLengthDivisions = 600;
   const total = curve.getLength();
   // Where each station falls along the curve
+  const depths = [];
+  for (let j = 0; j <= 1200; j++) {
+    depths.push(curve.getPointAt(j / 1200).z);
+    if (j % 100 === 0) await rest();
+  }
   const stopAt = Array.from({ length: STOPS }, (_, i) => {
     let best = 0;
     let least = Infinity;
     for (let j = 0; j <= 1200; j++) {
-      const d = Math.abs(curve.getPointAt(j / 1200).z + i * GAP);
+      const d = Math.abs(depths[j] + i * GAP);
       if (d < least) [least, best] = [d, j / 1200];
     }
     return best;
@@ -130,6 +135,7 @@ export function start(host, { onStop }) {
   const deck = new Kit();
   const spans = Math.round(total / 2.4);
   for (let i = 0; i < spans; i++) {
+    await rest();
     const a = curve.getPointAt(i / spans);
     const b = curve.getPointAt((i + 1) / spans);
     const ry = Math.atan2(b.x - a.x, b.z - a.z);
@@ -139,12 +145,16 @@ export function start(host, { onStop }) {
     for (const side of [-1.65, 1.65]) deck.box(0.2, 0.7, length, red, m.x + Math.cos(ry) * side, DECK - 0.75, m.z - Math.sin(ry) * side, { ry });
     if (i % 5 === 0) deck.tube(0.55, 0.7, DECK - 0.9, '#c4aa85', m.x, 0, m.z, 8).box(2.8, 0.5, 1, '#c4aa85', m.x, DECK - 1.4, m.z, { ry });
   }
+  await rest();
   scene.add(deck.mesh());
 
   // Land, trees and distant flats
   const rnd = random(5);
   const land = new Kit().box(400, 1, 520, '#1b5f50', 0, -1, -GAP * 3.5);
   for (let i = 0; i < 260; i++) {
+    await rest();
+    // Merging everything at once would hold up the page
+    if (i % 40 === 39) scene.add(land.mesh());
     const z = rnd(60, -GAP * 9.5);
     const x = xAt(z) + (rnd() > 0.24 ? -rnd(9, 60) : rnd(27, 50));
     const nearStop = Math.abs(z / GAP - Math.round(z / GAP)) < 0.33 && x > xAt(z) - 19 && x < xAt(z);
@@ -153,16 +163,20 @@ export function start(host, { onStop }) {
   for (let i = 0; i < 40; i++) land.ball(rnd(0.6, 1.1), '#2e7f68', xAt(-i * 8 + 20) + rnd(4, 9), 0.1, -i * 8 + 20, { sy: 0.7 });
   const lights = new Kit();
   for (let i = 0; i < 26; i++) {
+    await rest();
+    if (i % 7 === 6) scene.add(land.mesh());
     const z = 40 - i * 15;
     const h = rnd(8, 17);
     const x = xAt(z) - rnd(50, 78);
     land.box(5, h, 11, ['#f7efd6', '#e6d4b2', '#e98e7b', '#a7dccb'][i % 4], x, 0, z).box(5.3, 0.6, 11.3, red, x, h, z);
     for (let y = 1.4; y < h - 1; y += 1.9) for (let d = -4.4; d <= 4.4; d += 1.75) (rnd() > 0.55 ? lights : land).box(0.2, 0.9, 1, rnd() > 0.5 ? lamp : '#fbdd9c', x + 2.5, y, z + d);
   }
+  await rest();
   scene.add(land.mesh());
 
   // Stations
-  stopAt.forEach((u, i) => {
+  for (const [i, u] of stopAt.entries()) {
+    await rest();
     const p = curve.getPointAt(u);
     const tangent = curve.getTangentAt(u);
     const ry = Math.atan2(-tangent.x, -tangent.z);
@@ -170,6 +184,7 @@ export function start(host, { onStop }) {
     const k = new Kit();
     const l = new Kit();
     landmarks[i](k, l);
+    await rest();
     const things = [k.mesh(ink)];
     if (l.parts.length) things.push(l.mesh(glow));
     things.forEach((m) => { m.position.x = -13; });
@@ -180,9 +195,11 @@ export function start(host, { onStop }) {
     spot.position.set(p.x, 0, p.z);
     spot.rotation.y = ry;
     scene.add(spot);
-  });
+  }
+  await rest();
   scene.add(lights.mesh(glow));
 
+  await rest();
   // Train: three cars, each following the curve on its own
   const cars = [0, 1, 2].map((i) => {
     const k = new Kit().box(2.3, 2.3, 6.6, cream, 0, 0.15).box(2.36, 0.5, 6.62, red, 0, 0.4).box(2.1, 0.25, 6.2, '#a7b7b0', 0, 2.45).box(1.9, 0.4, 5.6, jungle, 0, -0.2);
@@ -196,6 +213,7 @@ export function start(host, { onStop }) {
     return g;
   });
 
+  await rest();
   const clouds = Array.from({ length: 9 }, (_, i) => {
     const m = new Kit().ball(2.6, '#ffffff', 0, 0, 0, { sy: 0.4, sz: 1.7 }).ball(1.8, '#ffffff', 0.4, 0.8, 1.2, { sy: 0.5, sz: 1.4 }).mesh();
     m.position.set(-34 - (i % 3) * 8, 21 + (i % 4) * 2.4, 20 - i * 36);
@@ -217,7 +235,7 @@ export function start(host, { onStop }) {
     return stopAt[i] + (stopAt[i + 1] - stopAt[i]) * smooth(clamp((v - i - 0.12) / 0.76));
   };
 
-  const api = stage(host, {
+  const api = await stage(host, {
     scene,
     camera,
     fit(w, h) {

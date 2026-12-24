@@ -27,23 +27,79 @@ addEventListener('scroll', () => {
   queued = true;
 }, { passive: true });
 
+// Runs a scene in a worker, so building and drawing it never holds up the page. Browsers that can't do that run it here
+const stageUrl = new URL('js/stage.js', document.currentScript.src);
+const open3D = (host, scene, { onReady, onStop, onFail }) => {
+  const latest = new Map();
+  let send;
+  const say = (...message) => {
+    latest.set(message[0], message);
+    send?.(message);
+  };
+  const begin = async (inWorker) => {
+    const canvas = document.createElement('canvas');
+    canvas.setAttribute('aria-hidden', 'true');
+    host.append(canvas);
+    let worker;
+    let failed = false;
+    const hear = ([name, value]) => {
+      if (failed) return;
+      if (name === 'ready') onReady();
+      if (name === 'stop') onStop(value);
+      if (name !== 'failed') return;
+      failed = true;
+      send = null;
+      worker?.terminate();
+      canvas.remove();
+      if (inWorker) begin(false);
+      else {
+        console.warn('3D unavailable, keeping the artwork', value);
+        onFail();
+      }
+    };
+    try {
+      if (inWorker) {
+        worker = new Worker(stageUrl, { type: 'module' });
+        worker.onmessage = ({ data }) => hear(data);
+        worker.onerror = () => hear(['failed', 'worker']);
+      }
+      const view = { canvas: inWorker ? canvas.transferControlToOffscreen() : canvas, w: host.clientWidth, h: host.clientHeight, ratio: devicePixelRatio };
+      if (inWorker) worker.postMessage(['start', scene, view], [view.canvas]);
+      const here = inWorker ? null : (await import(stageUrl)).open(hear);
+      send = inWorker ? (message) => worker.postMessage(message) : here;
+      here?.(['start', scene, view]);
+      for (const message of latest.values()) send(message);
+    } catch (error) {
+      hear(['failed', String(error)]);
+    }
+  };
+  let onScreen = false;
+  const look = () => say('see', onScreen && !document.hidden);
+  new ResizeObserver(() => say('resize', host.clientWidth, host.clientHeight)).observe(host);
+  new IntersectionObserver(([entry]) => {
+    onScreen = entry.isIntersecting;
+    look();
+  }).observe(host);
+  document.addEventListener('visibilitychange', look);
+  begin('Worker' in window && 'transferControlToOffscreen' in HTMLCanvasElement.prototype);
+  return say;
+};
+
 // The 3D harbour. The drawn city stands in until it is ready
 let harbour;
 const setSail = async () => {
-  if (harbour || !can3D || !document.querySelector('.harbour')) return;
-  harbour = {};
+  const host = document.querySelector('.harbour');
+  if (harbour || !can3D || !host) return;
+  harbour = () => {};
   await usable;
-  try {
-    const { start } = await import('./js/harbour.js');
-    const host = document.querySelector('.harbour');
-    harbour = await start(host);
-    harbour.setMoving(moving);
-    host.append(harbour.canvas);
-    document.querySelector('.hero').classList.add('sailing');
-  } catch (error) {
-    console.warn('3D harbour unavailable, keeping the poster', error);
-    for (const b of toggles) b.hidden = true;
-  }
+  harbour = open3D(host, 'harbour', {
+    onReady: () => document.querySelector('.hero').classList.add('sailing'),
+    onFail: () => { for (const b of toggles) b.hidden = true; },
+  });
+  harbour('setMoving', moving);
+  addEventListener('pointermove', (e) => harbour('point', (e.clientX / innerWidth) * 2 - 1, (e.clientY / innerHeight) * 2 - 1), { passive: true });
+  addEventListener('scroll', () => harbour('scroll', scrollY / innerHeight), { passive: true });
+  harbour('scroll', scrollY / innerHeight);
 };
 
 // The train ride. The list in the page is the content; the ride only stages it.
@@ -55,13 +111,14 @@ if (journey) {
   const map = journey.querySelector('.map');
   const choice = journey.querySelector('.switch');
   let train;
+  let riding3D = false;
   let asList = false;
   const rideTop = () => ride.getBoundingClientRect().top + scrollY;
   const rideLength = () => ride.offsetHeight - innerHeight;
   const showStop = (stop) => {
     stations.forEach((li, i) => li.classList.toggle('here', i === stop));
     [...map.children].forEach((b, i) => (i === stop ? b.setAttribute('aria-current', 'step') : b.removeAttribute('aria-current')));
-    journey.classList.toggle('dusk', stop > 5 && Boolean(train?.go));
+    journey.classList.toggle('dusk', stop > 5 && riding3D);
   };
   stations.forEach((li, i) => {
     const b = document.createElement('button');
@@ -74,8 +131,8 @@ if (journey) {
   const follow = () => {
     if (!journey.classList.contains('riding')) return;
     const at = ((scrollY - rideTop()) / rideLength()) * (stations.length - 1);
-    if (train?.go) train.go(at);
-    else showStop(Math.min(stations.length - 1, Math.max(0, Math.round(at))));
+    train?.('go', at);
+    if (!riding3D) showStop(Math.min(stations.length - 1, Math.max(0, Math.round(at))));
   };
   addEventListener('scroll', follow, { passive: true });
   addEventListener('resize', follow);
@@ -97,21 +154,23 @@ if (journey) {
   });
   const board = async () => {
     if (train || !journey.classList.contains('riding')) return;
-    train = {};
+    train = () => {};
     await usable;
-    try {
-      const { start } = await import('./js/line.js');
-      const host = journey.querySelector('.view');
-      train = await start(host, { onStop: showStop });
-      host.append(train.canvas);
-      requestAnimationFrame(() => requestAnimationFrame(() => host.classList.add('aboard')));
-      follow();
-    } catch (error) {
-      console.warn('3D ride unavailable, showing the list', error);
-      asList = true;
-      layout();
-      choice.hidden = true;
-    }
+    const host = journey.querySelector('.view');
+    train = open3D(host, 'line', {
+      onReady: () => {
+        riding3D = true;
+        host.classList.add('aboard');
+        follow();
+      },
+      onStop: showStop,
+      onFail: () => {
+        asList = true;
+        layout();
+        choice.hidden = true;
+      },
+    });
+    follow();
   };
   showStop(0);
   layout();
@@ -150,7 +209,7 @@ const toggles = document.querySelectorAll('.motion');
 const applyMotion = () => {
   root.classList.toggle('pop', moving);
   for (const b of toggles) b.textContent = moving ? 'Pause animation' : 'Play animation';
-  harbour?.setMoving?.(moving);
+  harbour?.('setMoving', moving);
   drift();
 };
 const flip = () => {

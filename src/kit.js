@@ -74,13 +74,11 @@ export class Kit {
   }
 }
 
-// Resolves once the scene is ready to draw, then draws only while the canvas is on screen.
+// Resolves once the scene is ready to draw, then draws only while the page says it is on screen.
 // `frame(time, dt, moving)` runs before each draw.
-export async function stage(host, { scene, camera, fit, frame, from = 0 }) {
+export async function stage({ canvas, w, h, ratio: sharpness }, tell, { scene, camera, fit, frame, from = 0 }) {
   await rest();
-  const renderer = new WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'low-power' });
-  const canvas = renderer.domElement;
-  canvas.setAttribute('aria-hidden', 'true');
+  const renderer = new WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'low-power' });
   await rest();
   await renderer.compileAsync(scene, camera);
   let visible = false;
@@ -88,8 +86,9 @@ export async function stage(host, { scene, camera, fit, frame, from = 0 }) {
   let last = 0;
   let time = from;
   let queued = 0;
-  let ratio = Math.min(devicePixelRatio, 1.75);
+  let ratio = Math.min(sharpness, 1.75);
   let slow = 0;
+  let shown = false;
 
   const draw = (now) => {
     queued = 0;
@@ -102,18 +101,20 @@ export async function stage(host, { scene, camera, fit, frame, from = 0 }) {
     if (slow > 40 && ratio > 1) {
       ratio = Math.max(1, ratio - 0.35);
       slow = 0;
-      size();
+      resize(w, h);
     }
     frame(time, dt, moving);
     renderer.render(scene, camera);
+    if (!shown) tell('ready');
+    shown = true;
     if (moving) wake();
   };
   const wake = () => {
-    if (visible && !document.hidden && !queued) queued = requestAnimationFrame(draw);
+    if (visible && !queued) queued = requestAnimationFrame(draw);
   };
-  const size = () => {
-    const { clientWidth: w, clientHeight: h } = host;
-    if (!w || !h) return;
+  const resize = (width, height) => {
+    if (!width || !height) return;
+    [w, h] = [width, height];
     renderer.setPixelRatio(ratio);
     renderer.setSize(w, h, false);
     camera.aspect = w / h;
@@ -121,16 +122,14 @@ export async function stage(host, { scene, camera, fit, frame, from = 0 }) {
     camera.updateProjectionMatrix();
     wake();
   };
-  new ResizeObserver(size).observe(host);
-  new IntersectionObserver(([entry]) => {
-    visible = entry.isIntersecting;
-    wake();
-  }).observe(host);
-  document.addEventListener('visibilitychange', wake);
-  size();
+  resize(w, h);
   return {
-    canvas,
     wake,
+    resize,
+    see(value) {
+      visible = value;
+      wake();
+    },
     setMoving(value) {
       moving = value;
       wake();

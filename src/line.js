@@ -91,7 +91,7 @@ const landmarks = [
 // Eight stops from morning to night: [sky, light strength]
 const skies = [['#9fd3c0', 1], ['#7cc6b8', 1], ['#7cc6b8', 1], ['#f3d9a0', 0.95], ['#f2ab7c', 0.88], ['#c9748a', 0.75], ['#6b4a8c', 0.6], ['#2a2a5e', 0.48]].map(([c, s]) => [new Color(c), s]);
 
-export async function start(host, { onStop }) {
+export async function start(view, tell) {
   const scene = new Scene();
   scene.background = new Color(skies[0][0]);
   scene.fog = new Fog(skies[0][0], 48, 116);
@@ -235,7 +235,7 @@ export async function start(host, { onStop }) {
     return stopAt[i] + (stopAt[i + 1] - stopAt[i]) * smooth(clamp((v - i - 0.12) / 0.76));
   };
 
-  const api = await stage(host, {
+  const api = await stage(view, tell, {
     scene,
     camera,
     fit(w, h) {
@@ -269,7 +269,7 @@ export async function start(host, { onStop }) {
       light.intensity = 1.9 * strength;
       clouds.forEach((c, n) => { c.position.x = -34 - (n % 3) * 8 + Math.sin(t * 0.08 + n) * 5; });
       const stop = Math.round(at);
-      if (stop !== current) onStop((current = stop));
+      if (stop !== current) tell('stop', (current = stop));
     },
   });
   return {

@@ -86,7 +86,7 @@ const ship = () => {
   return k.box(1.7, 3.6, 2.2, '#f7efd6', -5.2, 1.3).box(1.76, 0.35, 2.26, '#12463f', -5.2, 4).tube(0.35, 0.4, 1.1, '#e4573d', -5.6, 4.9);
 };
 
-export async function start(host) {
+export async function start(view, tell) {
   const scene = new Scene();
   const camera = new PerspectiveCamera(30, 1, 1, 260);
   scene.add(new AmbientLight('#dff3e6', 1.9));
@@ -116,7 +116,10 @@ export async function start(host) {
   };
   const bank = new Kit().box(100, 0.7, 14, '#12463f', 0, 0, -9);
   const rnd = random(11);
-  for (let i = 0; i < 90; i++) bank.ball(rnd(0.5, 1.15), rnd() > 0.5 ? '#2e7f68' : '#1b5f50', rnd(-48, 48), 1, rnd(-3.6, -2.2), { sy: 0.8 });
+  for (let i = 0; i < 90; i++) {
+    await rest();
+    bank.ball(rnd(0.5, 1.15), rnd() > 0.5 ? '#2e7f68' : '#1b5f50', rnd(-48, 48), 1, rnd(-3.6, -2.2), { sy: 0.8 });
+  }
   await rest();
   scene.add(bank.mesh());
 
@@ -167,7 +170,7 @@ export async function start(host) {
   const now = { ...aim };
   let distance = 62;
   let lift = 0;
-  const api = await stage(host, {
+  const api = await stage(view, tell, {
     // The drawn city has been standing here already, so the 3D one starts risen
     from: 4,
     scene,
@@ -207,10 +210,14 @@ export async function start(host) {
       }
     },
   });
-  addEventListener('pointermove', (e) => {
-    aim.x = (e.clientX / innerWidth) * 2 - 1;
-    aim.y = (e.clientY / innerHeight) * 2 - 1;
-  }, { passive: true });
-  addEventListener('scroll', () => { aim.scroll = clamp(scrollY / innerHeight); }, { passive: true });
-  return api;
+  return {
+    ...api,
+    point(x, y) {
+      aim.x = x;
+      aim.y = y;
+    },
+    scroll(value) {
+      aim.scroll = clamp(value);
+    },
+  };
 }

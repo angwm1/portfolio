@@ -1,0 +1,22 @@
+<!-- {"title":"Agent Launchpad","lede":"Shows which step of an AI agent’s run failed, and why.","up":"projects","next":"projects/pawmatch"} -->
+<div class="case">
+<div class="scene" id="launchpad"><div class="deck">
+  <img class="back" src="{{root}}art/launch-back.svg" alt="">
+  <button class="shot a" data-caption="The step that failed, and why. A scripted demo run."><img src="{{root}}shots/agent-launchpad.webp" width="1440" height="900" alt="Agent Launchpad naming the command that failed in an agent’s run, with its error"></button>
+  <button class="shot b" data-caption="Every step of the run, in order, with the failed one in red. A scripted demo run."><img src="{{root}}shots/agent-timeline.webp" width="1520" height="852" alt="Agent Launchpad timeline listing nine steps, including commands, a file change and the agent’s message"></button>
+  <img class="fore" src="{{root}}art/launch-front.svg" alt="">
+</div></div>
+<div class="words">
+<dl class="facts"><div><dt>What it is</dt><dd>Team hackathon project</dd></div><div><dt>When</dt><dd>August to September 2026</dd></div><div><dt>Built with</dt><dd>React, TypeScript, Fastify, Docker</dd></div></dl>
+<div>
+<p class="big">An AI agent’s last message rarely tells you what went wrong. This shows every command it ran, file it changed and token it spent.</p>
+<p>We built on the hackathon’s starter kit. A teammate wrote the first version of the tracing, and I made its answers ones you can trust:</p>
+<ul class="lessons">
+<li><strong>It blames the right step.</strong> A real run showed it pointing at a harmless early warning. Now it finds the command or error that ended the run.</li>
+<li><strong>Success looks like success.</strong> A warning on its own no longer counts as a failure.</li>
+<li><strong>Secrets stay out.</strong> I closed gaps that let some keys through to the logs and file previews.</li>
+<li><strong>Tested for real.</strong> I ran it against a live AI model, and turned what broke into tests. There are now 202.</li>
+</ul>
+</div>
+</div>
+</div>

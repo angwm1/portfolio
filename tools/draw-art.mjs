@@ -303,3 +303,30 @@ save('street-back', sky(['#F9D98C', '#FAE09F', '#FBE7B4', '#FCEEC9'], 640) + `<c
   row.map(([a, b, c], i) => shophouse(i * 200, 790, 200, i % 3 === 1 ? 520 : 450, a, b, c)).join('') + rect(0, 786, W, 120, '#C9B79A') + rect(0, 786, W, 12, '#F7EFD6') + palm(60, 850, 470, 44, ['#12463F', '#2E7F68', '#3A3A2C']) + palm(1545, 850, 500, -50, ['#12463F', '#2E7F68', '#3A3A2C']));
 seed = 73;
 save('street-front', undergrowth(H, JUNGLE, 250, 80, '#E4573D'));
+
+// PawMatch: a neighbourhood park in the morning.
+seed = 83;
+const early = { wall: '#F7EFD6', shade: '#E6D4B2', win: '#7CC6B8', stripe: '#E98E7B' };
+save('park-back', sky(['#F6B58F', '#F8C59A', '#FAD6A8', '#FBE4BC', '#FCEFD3'], 660) + `<circle cx="380" cy="300" r="120" fill="#E4573D"/>` + cloud(720, 170, 340, '#FDF3DC') + cloud(1180, 290, 300, '#FDF3DC') +
+  hdb(560, 640, 170, 230, early) + hdb(760, 640, 220, 300, { ...early, stripe: '#F4B53F' }) + hdb(1010, 640, 180, 210, early) + hill(600, 26, '#8CC29A', 210) + hill(660, 22, '#58A67C', 150) +
+  path(`M700 ${H}Q760 760 900 712T1010 668H1040Q1010 720 960 760T980 ${H}Z`, '#F3E3BC') + rainTree(130, 800, 1.1, RAIN) + rainTree(1420, 790, 1.15, RAIN) + rainTree(1130, 712, 0.42, RAIN) + rainTree(520, 716, 0.4, RAIN));
+seed = 89;
+save('park-front', undergrowth(H, JUNGLE, 250, 85, '#F4B53F'));
+
+// Agent Launchpad: a rocket on its pad before dawn.
+seed = 97;
+const stars = Array.from({ length: 70 }, () => `<circle cx="${n(r(0, W))}" cy="${n(r(10, 420))}" r="${n(r(1.2, 3.2))}" fill="#FBE9B7"/>`).join('');
+const rocket = (x, y) =>
+  path(`M${x - 46} ${y - 40}L${x - 92} ${y + 6}V${y - 74}Q${x - 84} ${y - 120} ${x - 46} ${y - 150}Z`, '#A8321C') + path(`M${x + 46} ${y - 40}L${x + 92} ${y + 6}V${y - 74}Q${x + 84} ${y - 120} ${x + 46} ${y - 150}Z`, '#A8321C') +
+  path(`M${x - 50} ${y - 24}V${y - 430}Q${x - 46} ${y - 560} ${x} ${y - 640}Q${x + 46} ${y - 560} ${x + 50} ${y - 430}V${y - 24}Z`, '#F7EFD6') + path(`M${x + 14} ${y - 24}V${y - 610}Q${x + 47} ${y - 540} ${x + 50} ${y - 430}V${y - 24}Z`, '#E6D4B2') +
+  path(`M${x - 42} ${y - 500}Q${x - 28} ${y - 590} ${x} ${y - 640}Q${x + 28} ${y - 590} ${x + 42} ${y - 500}Z`, '#E4573D') + rect(x - 50, y - 210, 100, 26, '#E4573D') + `<circle cx="${x}" cy="${y - 400}" r="25" fill="#1F7A78" stroke="#0B312E" stroke-width="8"/>` + rect(x - 34, y - 24, 68, 24, '#0B312E');
+const gantry = (x, y, h) => {
+  let o = rect(x, y - h, 9, h, '#E4573D') + rect(x + 71, y - h, 9, h, '#E4573D');
+  for (let k = 0; k < h - 40; k += 60) o += line(`M${x + 4} ${y - k}L${x + 75} ${y - k - 60}M${x + 75} ${y - k}L${x + 4} ${y - k - 60}M${x + 4} ${y - k - 60}H${x + 75}`, '#E98E7B', 4);
+  return o + rect(x + 70, y - h * 0.72, 130, 10, '#E98E7B') + rect(x + 70, y - h * 0.4, 130, 10, '#E98E7B');
+};
+save('launch-back', sky(['#12324F', '#184663', '#1F5E74', '#2F7D82', '#5FA692', '#A9CF9F', '#F5DD9C'], 700) + stars + cloud(120, 470, 320, '#3D8A84') + cloud(560, 540, 280, '#7DBB9A') +
+  hill(650, 24, '#1B5F60', 190) + sea(690, 60, '#1F7A78', '#176362', '#7CC6B8') + rect(0, 742, W, 170, '#12463F') + gantry(1210, 752, 640) + rocket(1430, 730) + rect(1180, 730, 380, 28, '#0B312E') +
+  towers([[60, 90, 70], [170, 130, 46], [330, 60, 96, 'mast'], [420, 120, 54]], 746, '#17595A', '#FFD772'));
+seed = 101;
+save('launch-front', undergrowth(H, JUNGLE, 230, 80, '#FACB74'));

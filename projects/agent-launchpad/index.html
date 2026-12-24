@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en-SG">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agent Launchpad, Ang Wei Ming</title>
+<meta name="description" content="Shows which step of an AI agent’s run failed, and why.">
+<meta name="theme-color" content="#7CC6B8">
+<link rel="canonical" href="https://angwm1.github.io/portfolio/projects/agent-launchpad/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://angwm1.github.io/portfolio/projects/agent-launchpad/">
+<meta property="og:title" content="Agent Launchpad, Ang Wei Ming">
+<meta property="og:description" content="Shows which step of an AI agent’s run failed, and why.">
+<meta property="og:image" content="https://angwm1.github.io/portfolio/art/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A 3D poster of Marina Bay at sunrise with the name Ang Wei Ming">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Ang Wei Ming","jobTitle":"Full-stack developer","url":"https://angwm1.github.io/portfolio/","address":{"@type":"PostalAddress","addressCountry":"SG"},"alumniOf":[{"@type":"CollegeOrUniversity","name":"Singapore Polytechnic"}],"affiliation":{"@type":"CollegeOrUniversity","name":"Nanyang Technological University"},"sameAs":["https://github.com/angwm1","https://www.linkedin.com/in/ang-w-391a8b124"]}</script>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%230B312E'/><circle cx='16' cy='17' r='9' fill='%23E4573D'/><path d='M0 22h32v10H0z' fill='%232A8A86'/></svg>">
+<link rel="preload" href="../../fonts/hanken-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../fonts/dela-gothic-one.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="band"><div class="bar"><a class="home" href="../../">Ang Wei Ming</a><nav aria-label="Main">
+<a href="../../projects/" aria-current="true">Projects</a>
+<a href="../../experience/">Experience</a>
+<a href="../../journey/">Journey</a>
+<a href="../../about/">About</a>
+<a class="talk" href="#contact">Contact</a>
+</nav></div>
+<p class="up"><a href="../../projects/">All projects</a></p>
+<h1>Agent Launchpad</h1>
+<p class="lede">Shows which step of an AI agent’s run failed, and why.</p></header>
+<main id="main">
+<div class="case">
+<div class="scene" id="launchpad"><div class="deck">
+  <img class="back" src="../../art/launch-back.svg" alt="">
+  <button class="shot a" data-caption="The step that failed, and why. A scripted demo run."><img src="../../shots/agent-launchpad.webp" width="1440" height="900" alt="Agent Launchpad naming the command that failed in an agent’s run, with its error"></button>
+  <button class="shot b" data-caption="Every step of the run, in order, with the failed one in red. A scripted demo run."><img src="../../shots/agent-timeline.webp" width="1520" height="852" alt="Agent Launchpad timeline listing nine steps, including commands, a file change and the agent’s message"></button>
+  <img class="fore" src="../../art/launch-front.svg" alt="">
+</div></div>
+<div class="words">
+<dl class="facts"><div><dt>What it is</dt><dd>Team hackathon project</dd></div><div><dt>When</dt><dd>August to September 2026</dd></div><div><dt>Built with</dt><dd>React, TypeScript, Fastify, Docker</dd></div></dl>
+<div>
+<p class="big">An AI agent’s last message rarely tells you what went wrong. This shows every command it ran, file it changed and token it spent.</p>
+<p>We built on the hackathon’s starter kit. A teammate wrote the first version of the tracing, and I made its answers ones you can trust:</p>
+<ul class="lessons">
+<li><strong>It blames the right step.</strong> A real run showed it pointing at a harmless early warning. Now it finds the command or error that ended the run.</li>
+<li><strong>Success looks like success.</strong> A warning on its own no longer counts as a failure.</li>
+<li><strong>Secrets stay out.</strong> I closed gaps that let some keys through to the logs and file previews.</li>
+<li><strong>Tested for real.</strong> I ran it against a live AI model, and turned what broke into tests. There are now 202.</li>
+</ul>
+</div>
+</div>
+</div>
+
+<p class="next">Next stop <a href="../../projects/pawmatch/">PawMatch</a></p>
+</main>
+<footer id="contact">
+  <h2>Still running it on paper? Let’s talk.</h2>
+  <ul>
+    <li><a href="mailto:angwm555@gmail.com">angwm555@gmail.com</a> <button class="copy" type="button" aria-live="polite" hidden>Copy email</button></li>
+    <li><a href="https://www.linkedin.com/in/ang-w-391a8b124">LinkedIn</a></li>
+    <li><a href="https://github.com/angwm1">GitHub</a></li>
+  </ul>
+</footer>
+
+<dialog id="viewer" aria-label="Screenshot">
+  <form method="dialog"><button>Close</button></form>
+  <img alt="">
+  <p></p>
+</dialog>
+<script src="../../script.js" defer></script>
+</body>
+</html>
